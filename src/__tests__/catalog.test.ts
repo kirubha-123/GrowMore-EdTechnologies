@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import {
+  DEFAULT_COMPANY_PROFILE,
   DEFAULT_SERVICES,
   DEFAULT_COURSES,
   DEFAULT_INTERNSHIPS,
@@ -11,15 +12,23 @@ import {
 import { siteConfig } from "@/config/site";
 
 describe("GrowMore EdTechnologies Migrated Catalog & Branding", () => {
-  it("uses official GROWMORE EDTECHNOLOGIES branding and never forbidden names", () => {
+  it("uses official GROWMORE EDTECHNOLOGIES branding and updated contact details", () => {
     expect(siteConfig.name).toBe("GROWMORE EDTECHNOLOGIES");
     expect(siteConfig.tagline).toBe("GROW WITH GROWMORE");
     expect(siteConfig.contact.address).toBe(
-      "Hustle tech park, HSR Layout, Bangaluru"
+      "L-194, Venkatapura, Santhosapuram, Sector 6, HSR Layout, Bengaluru, Karnataka 560102"
     );
     expect(siteConfig.contact.phone).toBe("7975391823");
     expect(siteConfig.contact.email).toBe(
-      "admin.growmoretechnologies@gmail.com"
+      "hr.growmoreedtechnologies@gmail.com"
+    );
+    expect(siteConfig.contact.googleMapsUrl).toBe(
+      "https://maps.app.goo.gl/nQostTJ6knX8ZnMS6?g_st=iw"
+    );
+    expect(DEFAULT_COMPANY_PROFILE.address).toBe(siteConfig.contact.address);
+    expect(DEFAULT_COMPANY_PROFILE.email).toBe(siteConfig.contact.email);
+    expect(DEFAULT_COMPANY_PROFILE.google_maps_url).toBe(
+      siteConfig.contact.googleMapsUrl
     );
 
     const serialized = JSON.stringify({

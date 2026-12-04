@@ -45,14 +45,14 @@ export function ProjectsCatalog({ projects }: { projects: Project[] }) {
       {/* Search & Category Filter */}
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="relative w-full lg:max-w-sm">
-          <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--text-secondary)]" />
           <input
             type="search"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search projects or technologies..."
             aria-label="Search projects"
-            className="h-11 w-full rounded-lg border border-slate-200 bg-white pr-4 pl-10 text-sm text-[#101827] placeholder:text-slate-400 focus:border-[#1677FF] focus:outline-none"
+            className="h-11 w-full rounded-lg border border-[var(--border-color)] bg-[var(--bg-input)] pr-4 pl-10 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:border-[#1677FF] focus:outline-none"
           />
         </div>
         <div className="flex flex-wrap gap-2">
@@ -65,7 +65,7 @@ export function ProjectsCatalog({ projects }: { projects: Project[] }) {
                 "rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer",
                 selectedCategory === cat
                   ? "border-[#1677FF] bg-[#1677FF] text-white"
-                  : "border-slate-200 bg-white text-slate-700 hover:border-[#1677FF]/40"
+                  : "border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:border-[#1677FF]/40"
               )}
             >
               {cat}
@@ -76,11 +76,11 @@ export function ProjectsCatalog({ projects }: { projects: Project[] }) {
 
       {/* Results */}
       {filtered.length === 0 ? (
-        <div className="rounded-xl border border-slate-200 bg-[#F4F7FB] p-12 text-center">
-          <p className="text-base font-semibold text-[#101827]">
+        <div className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-subtle)] p-12 text-center">
+          <p className="text-base font-semibold text-[var(--text-primary)]">
             No matching projects found
           </p>
-          <p className="mt-1 text-sm text-[#64748B]">
+          <p className="mt-1 text-sm text-[var(--text-secondary)]">
             Try clearing your search or selecting another category.
           </p>
         </div>
@@ -90,11 +90,11 @@ export function ProjectsCatalog({ projects }: { projects: Project[] }) {
             <Link
               key={project.id}
               href={`/projects/${project.slug}`}
-              className="group flex flex-col justify-between overflow-hidden rounded-xl border border-slate-200 bg-white transition-all hover:border-[#1677FF]/40 hover:shadow-md"
+              className="group flex flex-col justify-between overflow-hidden rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] transition-all hover:border-[#1677FF]/40 hover:shadow-md"
             >
               <div>
                 {project.cover_image ? (
-                  <div className="relative h-44 w-full overflow-hidden bg-slate-100">
+                  <div className="relative h-44 w-full overflow-hidden bg-[var(--bg-subtle)]">
                     <Image
                       src={project.cover_image}
                       alt={project.title}
@@ -115,25 +115,25 @@ export function ProjectsCatalog({ projects }: { projects: Project[] }) {
                   <div className="flex items-center justify-between gap-2">
                     <Badge variant="navy">{project.category}</Badge>
                     {project.impact && (
-                      <span className="text-xs font-semibold text-[#1677FF]">
+                      <span className="text-xs font-semibold text-[#1677FF] dark:text-[#60A5FA]">
                         {project.impact}
                       </span>
                     )}
                   </div>
-                  <h2 className="mt-3 text-lg font-bold text-[#101827] group-hover:text-[#1677FF]">
+                  <h2 className="mt-3 text-lg font-bold text-[var(--text-primary)] group-hover:text-[#1677FF]">
                     {project.title}
                   </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-[#64748B]">
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
                     {project.summary}
                   </p>
                 </div>
               </div>
 
-              <div className="flex flex-wrap gap-1.5 border-t border-slate-100 px-6 py-4">
+              <div className="flex flex-wrap gap-1.5 border-t border-[var(--border-color)] px-6 py-4">
                 {project.technologies.map((t) => (
                   <span
                     key={t}
-                    className="rounded bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
+                    className="rounded bg-[var(--bg-subtle)] px-2 py-0.5 text-xs font-medium text-[var(--text-secondary)]"
                   >
                     {t}
                   </span>

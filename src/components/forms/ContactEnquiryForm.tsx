@@ -86,12 +86,12 @@ export function ContactEnquiryForm({
 
   if (submitted) {
     return (
-      <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-8 text-center">
-        <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-600" />
-        <h3 className="mt-4 text-xl font-bold text-[#101827]">
+      <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-8 text-center">
+        <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-600 dark:text-emerald-400" />
+        <h3 className="mt-4 text-xl font-bold text-[var(--text-primary)]">
           Thank You for Reaching Out
         </h3>
-        <p className="mt-2 text-sm text-[#64748B]">
+        <p className="mt-2 text-sm text-[var(--text-secondary)]">
           Your enquiry has been logged with GROWMORE EDTECHNOLOGIES. We will
           review your requirements and respond promptly.
         </p>
@@ -123,7 +123,7 @@ export function ContactEnquiryForm({
         <div>
           <label
             htmlFor="full_name"
-            className="block text-sm font-medium text-[#101827]"
+            className="block text-sm font-medium text-[var(--text-primary)]"
           >
             Full Name <span className="text-red-500">*</span>
           </label>
@@ -131,18 +131,18 @@ export function ContactEnquiryForm({
             id="full_name"
             type="text"
             placeholder="Your full name"
-            className="mt-1.5 h-11 w-full rounded-lg border border-slate-200 bg-white px-3.5 text-sm text-[#101827] focus:border-[#1677FF] focus:outline-none"
+            className="mt-1.5 h-11 w-full rounded-lg border border-[var(--border-color)] bg-[var(--bg-input)] px-3.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:border-[#1677FF] focus:outline-none"
             {...register("full_name")}
           />
           {errors.full_name && (
-            <p className="mt-1 text-xs text-red-600">{errors.full_name.message}</p>
+            <p className="mt-1 text-xs text-red-500">{errors.full_name.message}</p>
           )}
         </div>
 
         <div>
           <label
             htmlFor="email"
-            className="block text-sm font-medium text-[#101827]"
+            className="block text-sm font-medium text-[var(--text-primary)]"
           >
             Email Address <span className="text-red-500">*</span>
           </label>
@@ -150,11 +150,11 @@ export function ContactEnquiryForm({
             id="email"
             type="email"
             placeholder="you@company.com"
-            className="mt-1.5 h-11 w-full rounded-lg border border-slate-200 bg-white px-3.5 text-sm text-[#101827] focus:border-[#1677FF] focus:outline-none"
+            className="mt-1.5 h-11 w-full rounded-lg border border-[var(--border-color)] bg-[var(--bg-input)] px-3.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:border-[#1677FF] focus:outline-none"
             {...register("email")}
           />
           {errors.email && (
-            <p className="mt-1 text-xs text-red-600">{errors.email.message}</p>
+            <p className="mt-1 text-xs text-red-500">{errors.email.message}</p>
           )}
         </div>
       </div>
@@ -163,7 +163,7 @@ export function ContactEnquiryForm({
         <div>
           <label
             htmlFor="phone"
-            className="block text-sm font-medium text-[#101827]"
+            className="block text-sm font-medium text-[var(--text-primary)]"
           >
             Phone Number <span className="text-red-500">*</span>
           </label>
@@ -171,18 +171,18 @@ export function ContactEnquiryForm({
             id="phone"
             type="tel"
             placeholder="+1 555 000 0000"
-            className="mt-1.5 h-11 w-full rounded-lg border border-slate-200 bg-white px-3.5 text-sm text-[#101827] focus:border-[#1677FF] focus:outline-none"
+            className="mt-1.5 h-11 w-full rounded-lg border border-[var(--border-color)] bg-[var(--bg-input)] px-3.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:border-[#1677FF] focus:outline-none"
             {...register("phone")}
           />
           {errors.phone && (
-            <p className="mt-1 text-xs text-red-600">{errors.phone.message}</p>
+            <p className="mt-1 text-xs text-red-500">{errors.phone.message}</p>
           )}
         </div>
 
         <div>
           <label
             htmlFor="company_name"
-            className="block text-sm font-medium text-[#101827]"
+            className="block text-sm font-medium text-[var(--text-primary)]"
           >
             Company / Organization
           </label>
@@ -190,7 +190,7 @@ export function ContactEnquiryForm({
             id="company_name"
             type="text"
             placeholder="Optional"
-            className="mt-1.5 h-11 w-full rounded-lg border border-slate-200 bg-white px-3.5 text-sm text-[#101827] focus:border-[#1677FF] focus:outline-none"
+            className="mt-1.5 h-11 w-full rounded-lg border border-[var(--border-color)] bg-[var(--bg-input)] px-3.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:border-[#1677FF] focus:outline-none"
             {...register("company_name")}
           />
         </div>
@@ -200,13 +200,13 @@ export function ContactEnquiryForm({
         <div>
           <label
             htmlFor="required_service"
-            className="block text-sm font-medium text-[#101827]"
+            className="block text-sm font-medium text-[var(--text-primary)]"
           >
             Required Service / Program <span className="text-red-500">*</span>
           </label>
           <select
             id="required_service"
-            className="mt-1.5 h-11 w-full rounded-lg border border-slate-200 bg-white px-3.5 text-sm text-[#101827] focus:border-[#1677FF] focus:outline-none"
+            className="mt-1.5 h-11 w-full rounded-lg border border-[var(--border-color)] bg-[var(--bg-input)] px-3.5 text-sm text-[var(--text-primary)] focus:border-[#1677FF] focus:outline-none"
             {...register("required_service")}
           >
             <option value="">Select a service...</option>
@@ -221,7 +221,7 @@ export function ContactEnquiryForm({
             ))}
           </select>
           {errors.required_service && (
-            <p className="mt-1 text-xs text-red-600">
+            <p className="mt-1 text-xs text-red-500">
               {errors.required_service.message}
             </p>
           )}
@@ -230,13 +230,13 @@ export function ContactEnquiryForm({
         <div>
           <label
             htmlFor="budget_range"
-            className="block text-sm font-medium text-[#101827]"
+            className="block text-sm font-medium text-[var(--text-primary)]"
           >
             Budget Range (Optional)
           </label>
           <select
             id="budget_range"
-            className="mt-1.5 h-11 w-full rounded-lg border border-slate-200 bg-white px-3.5 text-sm text-[#101827] focus:border-[#1677FF] focus:outline-none"
+            className="mt-1.5 h-11 w-full rounded-lg border border-[var(--border-color)] bg-[var(--bg-input)] px-3.5 text-sm text-[var(--text-primary)] focus:border-[#1677FF] focus:outline-none"
             {...register("budget_range")}
           >
             <option value="">Select budget range...</option>
@@ -252,7 +252,7 @@ export function ContactEnquiryForm({
       <div>
         <label
           htmlFor="project_description"
-          className="block text-sm font-medium text-[#101827]"
+          className="block text-sm font-medium text-[var(--text-primary)]"
         >
           Project or Enquiry Details <span className="text-red-500">*</span>
         </label>
@@ -260,11 +260,11 @@ export function ContactEnquiryForm({
           id="project_description"
           rows={5}
           placeholder="Tell us about your project scope, timeline, or training goals..."
-          className="mt-1.5 w-full rounded-lg border border-slate-200 bg-white p-3.5 text-sm text-[#101827] focus:border-[#1677FF] focus:outline-none"
+          className="mt-1.5 w-full rounded-lg border border-[var(--border-color)] bg-[var(--bg-input)] p-3.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:border-[#1677FF] focus:outline-none"
           {...register("project_description")}
         />
         {errors.project_description && (
-          <p className="mt-1 text-xs text-red-600">
+          <p className="mt-1 text-xs text-red-500">
             {errors.project_description.message}
           </p>
         )}

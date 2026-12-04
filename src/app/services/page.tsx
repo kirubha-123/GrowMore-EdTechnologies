@@ -17,15 +17,15 @@ export default async function ServicesPage() {
 
   return (
     <PublicShell>
-      <section className="border-b border-slate-200 bg-[#F4F7FB] py-16 sm:py-20">
+      <section className="border-b border-[var(--border-color)] bg-[var(--bg-subtle)] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Badge variant="blue" className="mb-4">
             Software &amp; Digital Services
           </Badge>
-          <h1 className="max-w-3xl text-4xl font-extrabold tracking-tight text-[#101827] sm:text-5xl">
+          <h1 className="max-w-3xl text-4xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-5xl">
             Software, AI, cloud, and digital systems engineered for growth.
           </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[#64748B]">
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[var(--text-secondary)]">
             From startup MVPs to enterprise-grade internal tools, we design and
             develop secure, scalable, beautiful products that automate workflows
             and unlock measurable value.
@@ -33,7 +33,7 @@ export default async function ServicesPage() {
         </div>
       </section>
 
-      <section className="bg-white py-16 sm:py-20">
+      <section className="bg-[var(--bg-surface)] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={`All ${services.length} Service Categories`}
@@ -44,7 +44,7 @@ export default async function ServicesPage() {
             {services.map((service) => (
               <div
                 key={service.id}
-                className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 transition-all hover:border-[#1677FF]/40 hover:shadow-md"
+                className="flex flex-col justify-between rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6 transition-all hover:border-[#1677FF]/40 hover:shadow-md"
               >
                 <div>
                   <div className="flex items-center justify-between">
@@ -60,22 +60,22 @@ export default async function ServicesPage() {
                     <Link
                       href={`/services/${service.slug}`}
                       aria-label={`View ${service.title}`}
-                      className="text-slate-400 hover:text-[#1677FF]"
+                      className="text-[var(--text-secondary)] hover:text-[#1677FF]"
                     >
                       <ArrowUpRight className="h-4 w-4" />
                     </Link>
                   </div>
-                  <h2 className="mt-4 text-lg font-bold text-[#101827]">
+                  <h2 className="mt-4 text-lg font-bold text-[var(--text-primary)]">
                     {service.title}
                   </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-[#64748B]">
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
                     {service.short_description}
                   </p>
                   <div className="mt-4 flex flex-wrap gap-1.5">
                     {service.technologies.map((t) => (
                       <span
                         key={t}
-                        className="rounded bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
+                        className="rounded bg-[var(--bg-subtle)] px-2 py-0.5 text-xs font-medium text-[var(--text-secondary)]"
                       >
                         {t}
                       </span>
@@ -83,16 +83,16 @@ export default async function ServicesPage() {
                   </div>
                 </div>
 
-                <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4">
+                <div className="mt-6 flex items-center justify-between border-t border-[var(--border-color)] pt-4">
                   <Link
                     href={`/services/${service.slug}`}
-                    className="text-xs font-semibold text-[#101827] hover:text-[#1677FF]"
+                    className="text-xs font-semibold text-[var(--text-primary)] hover:text-[#1677FF]"
                   >
                     View Details &rarr;
                   </Link>
                   <Link
                     href={`/contact?service=${encodeURIComponent(service.title)}`}
-                    className="rounded-lg bg-[#1677FF]/10 px-3 py-1.5 text-xs font-semibold text-[#1677FF] hover:bg-[#1677FF] hover:text-white"
+                    className="rounded-lg bg-[#1677FF]/10 px-3 py-1.5 text-xs font-semibold text-[#1677FF] hover:bg-[#1677FF] hover:text-white dark:bg-[#1677FF]/20 dark:text-[#60A5FA]"
                   >
                     Get a Quote
                   </Link>
@@ -104,8 +104,8 @@ export default async function ServicesPage() {
       </section>
 
       {/* CTA */}
-      <section className="border-t border-slate-200 bg-[#F4F7FB] py-16">
-        <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-6 rounded-2xl bg-[#101827] px-8 py-10 text-white sm:flex-row">
+      <section className="border-t border-[var(--border-color)] bg-[var(--bg-subtle)] py-16">
+        <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-6 rounded-2xl border border-slate-800 bg-[#101827] px-8 py-10 text-white sm:flex-row">
           <div>
             <h2 className="text-2xl font-bold">Need a Custom Solution?</h2>
             <p className="mt-1 text-sm text-slate-300">

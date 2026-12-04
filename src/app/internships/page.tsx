@@ -18,16 +18,16 @@ export default async function InternshipsRootPage() {
 
   return (
     <PublicShell>
-      <section className="border-b border-slate-200 bg-[#F4F7FB] py-16">
+      <section className="border-b border-[var(--border-color)] bg-[var(--bg-subtle)] py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Badge variant="blue" className="mb-4">
             Internship Programs
           </Badge>
-          <h1 className="max-w-3xl text-4xl font-extrabold tracking-tight text-[#101827] sm:text-5xl">
+          <h1 className="max-w-3xl text-4xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-5xl">
             Course-based training programs with mentorship, certificates, and
             practical learning.
           </h1>
-          <p className="mt-4 max-w-3xl text-lg text-[#64748B]">
+          <p className="mt-4 max-w-3xl text-lg text-[var(--text-secondary)]">
             Choose from full stack development, AI &amp; ML, data science, data
             analytics, cyber security, cloud computing, Power BI, Python for
             data science, backend, frontend, and mobile app courses with clear
@@ -36,21 +36,21 @@ export default async function InternshipsRootPage() {
         </div>
       </section>
 
-      <section className="bg-white py-16">
+      <section className="bg-[var(--bg-surface)] py-16">
         <div className="mx-auto max-w-7xl space-y-20 px-4 sm:px-6 lg:px-8">
           <InternshipsCatalog internships={internships} basePath="/internships" />
 
           {/* Application Form */}
           <div
             id="apply"
-            className="rounded-2xl border border-slate-200 bg-[#F4F7FB] p-6 sm:p-10"
+            className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-subtle)] p-6 sm:p-10"
           >
             <div className="max-w-4xl">
               <Badge variant="blue">Internship Application</Badge>
-              <h2 className="mt-3 text-2xl font-bold text-[#101827] sm:text-3xl">
+              <h2 className="mt-3 text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
                 Start your industry project journey today.
               </h2>
-              <p className="mt-2 text-sm text-[#64748B]">
+              <p className="mt-2 text-sm text-[var(--text-secondary)]">
                 Your application details will be sent to our team for review via
                 our secure Supabase workflow.
               </p>
@@ -70,12 +70,12 @@ export default async function InternshipsRootPage() {
               {DEFAULT_INTERNSHIP_FAQS.map((faq) => (
                 <div
                   key={faq.question}
-                  className="rounded-xl border border-slate-200 bg-[#F4F7FB]/50 p-6"
+                  className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-subtle)] p-6"
                 >
-                  <h3 className="text-base font-bold text-[#101827]">
+                  <h3 className="text-base font-bold text-[var(--text-primary)]">
                     {faq.question}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#64748B]">
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
                     {faq.answer}
                   </p>
                 </div>

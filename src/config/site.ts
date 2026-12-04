@@ -6,9 +6,11 @@ export const siteConfig = {
     "Helping students and businesses transform ideas into real-world software solutions through innovation, internships, and technology.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   contact: {
-    address: "Hustle tech park, HSR Layout, Bangaluru",
+    address:
+      "L-194, Venkatapura, Santhosapuram, Sector 6, HSR Layout, Bengaluru, Karnataka 560102",
     phone: "7975391823",
-    email: "admin.growmoretechnologies@gmail.com",
+    email: "hr.growmoreedtechnologies@gmail.com",
+    googleMapsUrl: "https://maps.app.goo.gl/nQostTJ6knX8ZnMS6?g_st=iw",
   },
   divisions: [
     {

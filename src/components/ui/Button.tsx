@@ -9,13 +9,13 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantStyles: Record<NonNullable<ButtonProps["variant"]>, string> = {
   primary:
-    "bg-[#1677FF] text-white hover:bg-[#0F5FD6] shadow-sm shadow-[#1677FF]/20 focus-visible:ring-[#1677FF]",
+    "bg-[#1677FF] text-white hover:bg-[#168FE5] shadow-sm shadow-[#1677FF]/20 focus-visible:ring-[#1677FF]",
   secondary:
-    "bg-[#101827] text-white hover:bg-[#1E293B] shadow-sm focus-visible:ring-[#101827]",
+    "bg-[#101827] text-white hover:bg-[#1E293B] dark:bg-[#1E293B] dark:hover:bg-[#27354C] shadow-sm focus-visible:ring-[#1677FF]",
   outline:
-    "border border-slate-200 bg-white text-[#101827] hover:border-[#1677FF]/40 hover:bg-[#F4F7FB] focus-visible:ring-[#1677FF]",
+    "border border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:border-[#1677FF]/40 hover:bg-[var(--bg-subtle)] focus-visible:ring-[#1677FF]",
   ghost:
-    "bg-transparent text-[#101827] hover:bg-slate-100 focus-visible:ring-slate-400",
+    "bg-transparent text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] focus-visible:ring-[#1677FF]",
   danger:
     "bg-red-600 text-white hover:bg-red-700 focus-visible:ring-red-600",
 };

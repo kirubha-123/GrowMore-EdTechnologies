@@ -33,44 +33,44 @@ async function JobDetailContent({
 
   return (
     <>
-      <section className="border-b border-slate-200 bg-[#F4F7FB] py-14">
+      <section className="border-b border-[var(--border-color)] bg-[var(--bg-subtle)] py-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <Link
             href="/careers"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#64748B] hover:text-[#101827]"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
           >
             <ArrowLeft className="h-4 w-4" /> All Openings
           </Link>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <Badge variant="blue">{job.category}</Badge>
-            <span className="inline-flex items-center gap-1.5 text-sm text-[#64748B]">
+            <span className="inline-flex items-center gap-1.5 text-sm text-[var(--text-secondary)]">
               <Briefcase className="h-4 w-4 text-[#1677FF]" />
               {job.employment_type}
             </span>
-            <span className="inline-flex items-center gap-1.5 text-sm text-[#64748B]">
+            <span className="inline-flex items-center gap-1.5 text-sm text-[var(--text-secondary)]">
               <MapPin className="h-4 w-4 text-[#1677FF]" />
               {job.location}
             </span>
           </div>
-          <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-[#101827] sm:text-4xl">
+          <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
             {job.title}
           </h1>
-          <p className="mt-3 max-w-3xl text-base text-[#64748B]">
+          <p className="mt-3 max-w-3xl text-base text-[var(--text-secondary)]">
             {job.description}
           </p>
         </div>
       </section>
 
-      <section className="bg-white py-16">
+      <section className="bg-[var(--bg-surface)] py-16">
         <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="space-y-8 lg:col-span-7">
             <div>
-              <h2 className="text-xl font-bold text-[#101827]">
+              <h2 className="text-xl font-bold text-[var(--text-primary)]">
                 Key Responsibilities
               </h2>
               <ul className="mt-4 space-y-2.5">
                 {job.responsibilities.map((r) => (
-                  <li key={r} className="flex items-start gap-2.5 text-sm text-slate-700">
+                  <li key={r} className="flex items-start gap-2.5 text-sm text-[var(--text-primary)]">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#1677FF]" />
                     {r}
                   </li>
@@ -79,12 +79,12 @@ async function JobDetailContent({
             </div>
 
             <div>
-              <h2 className="text-xl font-bold text-[#101827]">
+              <h2 className="text-xl font-bold text-[var(--text-primary)]">
                 Required Qualifications
               </h2>
               <ul className="mt-4 space-y-2.5">
                 {job.qualifications.map((q) => (
-                  <li key={q} className="flex items-start gap-2.5 text-sm text-slate-700">
+                  <li key={q} className="flex items-start gap-2.5 text-sm text-[var(--text-primary)]">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#32C5D2]" />
                     {q}
                   </li>
@@ -93,14 +93,14 @@ async function JobDetailContent({
             </div>
 
             <div>
-              <h2 className="text-xl font-bold text-[#101827]">
+              <h2 className="text-xl font-bold text-[var(--text-primary)]">
                 Required Skills
               </h2>
               <div className="mt-3 flex flex-wrap gap-2">
                 {job.skills.map((s) => (
                   <span
                     key={s}
-                    className="rounded-md border border-slate-200 bg-[#F4F7FB] px-3 py-1 text-xs font-semibold text-slate-700"
+                    className="rounded-md border border-[var(--border-color)] bg-[var(--bg-subtle)] px-3 py-1 text-xs font-semibold text-[var(--text-primary)]"
                   >
                     {s}
                   </span>
@@ -110,11 +110,11 @@ async function JobDetailContent({
           </div>
 
           <aside className="lg:col-span-5">
-            <div className="rounded-2xl border border-slate-200 bg-[#F4F7FB]/60 p-6">
-              <h2 className="text-lg font-bold text-[#101827]">
+            <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-subtle)] p-6">
+              <h2 className="text-lg font-bold text-[var(--text-primary)]">
                 Apply for This Position
               </h2>
-              <p className="mt-1 text-xs text-[#64748B]">
+              <p className="mt-1 text-xs text-[var(--text-secondary)]">
                 Resumes are stored securely in private storage and accessible
                 only to authorized hiring administrators.
               </p>
@@ -138,7 +138,7 @@ export default function JobDetailPage({
     <PublicShell>
       <Suspense
         fallback={
-          <div className="mx-auto max-w-6xl px-4 py-20 text-sm text-[#64748B]">
+          <div className="mx-auto max-w-6xl px-4 py-20 text-sm text-[var(--text-secondary)]">
             Loading role details...
           </div>
         }

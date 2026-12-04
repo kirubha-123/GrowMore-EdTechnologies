@@ -47,58 +47,58 @@ export default async function AboutPage() {
   return (
     <PublicShell>
       {/* Header */}
-      <section className="border-b border-slate-200 bg-[#F4F7FB] py-16 sm:py-20">
+      <section className="border-b border-[var(--border-color)] bg-[var(--bg-subtle)] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Badge variant="blue" className="mb-4">
             About GrowMore &middot; {siteConfig.tagline}
           </Badge>
-          <h1 className="max-w-3xl text-4xl font-extrabold tracking-tight text-[#101827] sm:text-5xl">
+          <h1 className="max-w-3xl text-4xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-5xl">
             {companyProfile.about_heading}
           </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[#64748B]">
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[var(--text-secondary)]">
             {companyProfile.about_overview}
           </p>
         </div>
       </section>
 
       {/* Mission, Vision, Achievements */}
-      <section className="bg-white py-20">
+      <section className="bg-[var(--bg-surface)] py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-8 lg:grid-cols-12">
             <div className="space-y-6 lg:col-span-6">
-              <div className="rounded-xl border border-slate-200 bg-[#F4F7FB] p-6">
-                <h2 className="text-lg font-bold text-[#101827]">Mission</h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#64748B]">
+              <div className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-subtle)] p-6">
+                <h2 className="text-lg font-bold text-[var(--text-primary)]">Mission</h2>
+                <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
                   {companyProfile.mission}
                 </p>
               </div>
-              <div className="rounded-xl border border-slate-200 bg-[#101827] p-6 text-white">
+              <div className="rounded-xl border border-[var(--border-color)] bg-[#101827] p-6 text-white">
                 <h2 className="text-lg font-bold text-white">Vision</h2>
                 <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
                   {companyProfile.vision}
                 </p>
               </div>
-              <div className="rounded-xl border border-slate-200 bg-white p-6">
-                <h2 className="text-lg font-bold text-[#101827]">
+              <div className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6">
+                <h2 className="text-lg font-bold text-[var(--text-primary)]">
                   Why Choose Us
                 </h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#64748B]">
+                <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
                   {companyProfile.why_choose_us}
                 </p>
               </div>
             </div>
 
             <div className="space-y-6 lg:col-span-6">
-              <div className="rounded-xl border border-slate-200 bg-[#F4F7FB] p-6">
+              <div className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-subtle)] p-6">
                 <Badge variant="blue">Achievements</Badge>
-                <h2 className="mt-3 text-xl font-bold text-[#101827]">
+                <h2 className="mt-3 text-xl font-bold text-[var(--text-primary)]">
                   Trusted for delivery, mentorship, and growth.
                 </h2>
                 <ul className="mt-4 space-y-3">
                   {DEFAULT_ACHIEVEMENTS.map((ach) => (
                     <li
                       key={ach}
-                      className="flex items-start gap-2.5 text-sm text-slate-700"
+                      className="flex items-start gap-2.5 text-sm text-[var(--text-primary)]"
                     >
                       <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#1677FF]" />
                       {ach}
@@ -111,12 +111,12 @@ export default async function AboutPage() {
                 {DEFAULT_TIMELINE.map((t) => (
                   <div
                     key={t.year}
-                    className="rounded-xl border border-slate-200 bg-white p-5"
+                    className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] p-5"
                   >
-                    <span className="text-xs font-bold text-[#1677FF]">
+                    <span className="text-xs font-bold text-[#1677FF] dark:text-[#60A5FA]">
                       {t.year} &mdash; {t.title}
                     </span>
-                    <p className="mt-2 text-xs leading-relaxed text-[#64748B]">
+                    <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
                       {t.description}
                     </p>
                   </div>
@@ -128,7 +128,7 @@ export default async function AboutPage() {
       </section>
 
       {/* Core Values */}
-      <section className="border-y border-slate-200 bg-[#F4F7FB] py-20">
+      <section className="border-y border-[var(--border-color)] bg-[var(--bg-subtle)] py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Our Principles"
@@ -141,15 +141,15 @@ export default async function AboutPage() {
               return (
                 <div
                   key={val.title}
-                  className="rounded-xl border border-slate-200 bg-white p-6"
+                  className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6"
                 >
-                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#1677FF]/10 text-[#1677FF]">
+                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#1677FF]/10 text-[#1677FF] dark:bg-[#1677FF]/20 dark:text-[#60A5FA]">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <h3 className="mt-4 text-base font-bold text-[#101827]">
+                  <h3 className="mt-4 text-base font-bold text-[var(--text-primary)]">
                     {val.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#64748B]">
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
                     {val.description}
                   </p>
                 </div>
@@ -160,8 +160,8 @@ export default async function AboutPage() {
       </section>
 
       {/* CTA */}
-      <section className="bg-white py-16">
-        <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-6 rounded-2xl bg-[#101827] px-8 py-10 text-white sm:flex-row">
+      <section className="bg-[var(--bg-surface)] py-16">
+        <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-6 rounded-2xl border border-slate-800 bg-[#101827] px-8 py-10 text-white sm:flex-row">
           <div>
             <h2 className="text-2xl font-bold">{companyProfile.contact_heading}</h2>
             <p className="mt-1 text-sm text-slate-300">

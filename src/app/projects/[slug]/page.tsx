@@ -32,11 +32,11 @@ async function ProjectDetailContent({
 
   return (
     <>
-      <section className="border-b border-slate-200 bg-[#F4F7FB] py-14 sm:py-20">
+      <section className="border-b border-[var(--border-color)] bg-[var(--bg-subtle)] py-14 sm:py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <Link
             href="/projects"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#64748B] hover:text-[#101827]"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
           >
             <ArrowLeft className="h-4 w-4" /> All Projects
           </Link>
@@ -46,39 +46,39 @@ async function ProjectDetailContent({
               <Badge variant="cyan">{project.impact}</Badge>
             )}
           </div>
-          <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-[#101827] sm:text-5xl">
+          <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-5xl">
             {project.title}
           </h1>
-          <p className="mt-4 text-lg leading-relaxed text-[#64748B]">
+          <p className="mt-4 text-lg leading-relaxed text-[var(--text-secondary)]">
             {project.summary}
           </p>
         </div>
       </section>
 
-      <section className="bg-white py-16">
+      <section className="bg-[var(--bg-surface)] py-16">
         <div className="mx-auto grid max-w-5xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="space-y-10 lg:col-span-8">
             <div>
-              <h2 className="text-xl font-bold text-[#101827]">Overview</h2>
-              <p className="mt-3 text-base leading-relaxed text-[#64748B]">
+              <h2 className="text-xl font-bold text-[var(--text-primary)]">Overview</h2>
+              <p className="mt-3 text-base leading-relaxed text-[var(--text-secondary)]">
                 {project.description}
               </p>
             </div>
 
             <div className="grid gap-6 sm:grid-cols-2">
-              <div className="rounded-xl border border-slate-200 bg-[#F4F7FB] p-6">
-                <h2 className="text-base font-bold text-[#101827]">
+              <div className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-subtle)] p-6">
+                <h2 className="text-base font-bold text-[var(--text-primary)]">
                   Technical Challenges
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-[#64748B]">
+                <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
                   {project.challenges}
                 </p>
               </div>
-              <div className="rounded-xl border border-slate-200 bg-[#F4F7FB] p-6">
-                <h2 className="text-base font-bold text-[#101827]">
+              <div className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-subtle)] p-6">
+                <h2 className="text-base font-bold text-[var(--text-primary)]">
                   Architectural Solution
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-[#64748B]">
+                <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
                   {project.solutions}
                 </p>
               </div>
@@ -86,12 +86,12 @@ async function ProjectDetailContent({
 
             {project.key_features.length > 0 && (
               <div>
-                <h2 className="text-xl font-bold text-[#101827]">Key Features</h2>
+                <h2 className="text-xl font-bold text-[var(--text-primary)]">Key Features</h2>
                 <ul className="mt-4 space-y-3">
                   {project.key_features.map((feat) => (
                     <li
                       key={feat}
-                      className="flex items-center gap-2.5 text-sm font-medium text-slate-700"
+                      className="flex items-center gap-2.5 text-sm font-medium text-[var(--text-primary)]"
                     >
                       <CheckCircle2 className="h-4 w-4 text-[#1677FF]" />
                       {feat}
@@ -103,22 +103,22 @@ async function ProjectDetailContent({
           </div>
 
           <aside className="space-y-6 lg:col-span-4">
-            <div className="rounded-xl border border-slate-200 bg-[#F4F7FB] p-6">
-              <h3 className="text-sm font-bold text-[#101827]">
+            <div className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-subtle)] p-6">
+              <h3 className="text-sm font-bold text-[var(--text-primary)]">
                 Technology Stack
               </h3>
               <div className="mt-4 flex flex-wrap gap-2">
                 {project.technologies.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700"
+                    className="rounded border border-[var(--border-color)] bg-[var(--bg-card)] px-2.5 py-1 text-xs font-medium text-[var(--text-primary)]"
                   >
                     {tech}
                   </span>
                 ))}
               </div>
               {(project.demo_url || project.github_url) && (
-                <div className="mt-6 space-y-2.5 border-t border-slate-200 pt-4">
+                <div className="mt-6 space-y-2.5 border-t border-[var(--border-color)] pt-4">
                   {project.demo_url && (
                     <a
                       href={project.demo_url}
@@ -134,7 +134,7 @@ async function ProjectDetailContent({
                       href={project.github_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 text-xs font-semibold text-[#101827]"
+                      className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-[var(--border-color)] bg-[var(--bg-card)] px-4 text-xs font-semibold text-[var(--text-primary)]"
                     >
                       Repository <Code2 className="h-3.5 w-3.5" />
                     </a>
@@ -143,7 +143,7 @@ async function ProjectDetailContent({
               )}
             </div>
 
-            <div className="rounded-xl bg-[#101827] p-6 text-white">
+            <div className="rounded-xl border border-slate-800 bg-[#101827] p-6 text-white">
               <h3 className="text-lg font-bold">Build Something Similar</h3>
               <p className="mt-2 text-sm text-slate-300">
                 Discuss how this architecture can be tailored for your
@@ -172,7 +172,7 @@ export default function ProjectDetailPage({
     <PublicShell>
       <Suspense
         fallback={
-          <div className="mx-auto max-w-5xl px-4 py-20 text-sm text-[#64748B]">
+          <div className="mx-auto max-w-5xl px-4 py-20 text-sm text-[var(--text-secondary)]">
             Loading project details...
           </div>
         }

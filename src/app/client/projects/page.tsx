@@ -28,16 +28,16 @@ async function ClientProjectsContent() {
     <ClientPortalShell email={email}>
       <div className="space-y-6">
         <div>
-          <h2 className="text-2xl font-bold text-[#101827]">
+          <h2 className="text-2xl font-bold text-[var(--text-primary)]">
             Projects &amp; Milestones
           </h2>
-          <p className="mt-1 text-sm text-[#64748B]">
+          <p className="mt-1 text-sm text-[var(--text-secondary)]">
             Track progress, status updates, and milestone deliverables.
           </p>
         </div>
 
         {projectList.length === 0 ? (
-          <div className="rounded-xl border border-slate-200 bg-white p-10 text-center text-sm text-[#64748B]">
+          <div className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] p-10 text-center text-sm text-[var(--text-secondary)]">
             No projects assigned yet.
           </div>
         ) : (
@@ -49,15 +49,15 @@ async function ClientProjectsContent() {
               return (
                 <div
                   key={proj.id}
-                  className="rounded-xl border border-slate-200 bg-white p-6 space-y-5"
+                  className="space-y-5 rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
-                      <h3 className="text-lg font-bold text-[#101827]">
+                      <h3 className="text-lg font-bold text-[var(--text-primary)]">
                         {proj.title}
                       </h3>
                       {proj.description && (
-                        <p className="mt-1 text-sm text-[#64748B]">
+                        <p className="mt-1 text-sm text-[var(--text-secondary)]">
                           {proj.description}
                         </p>
                       )}
@@ -66,11 +66,11 @@ async function ClientProjectsContent() {
                   </div>
 
                   <div className="space-y-1">
-                    <div className="flex justify-between text-xs font-medium text-[#64748B]">
+                    <div className="flex justify-between text-xs font-medium text-[var(--text-secondary)]">
                       <span>Overall Progress</span>
                       <span>{proj.progress}%</span>
                     </div>
-                    <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
+                    <div className="h-2.5 w-full overflow-hidden rounded-full bg-[var(--bg-subtle)]">
                       <div
                         className="h-full bg-[#1677FF]"
                         style={{ width: `${proj.progress}%` }}
@@ -79,11 +79,11 @@ async function ClientProjectsContent() {
                   </div>
 
                   <div>
-                    <h4 className="text-xs font-semibold text-[#101827] uppercase">
+                    <h4 className="text-xs font-semibold text-[var(--text-primary)] uppercase">
                       Milestones
                     </h4>
                     {projMilestones.length === 0 ? (
-                      <p className="mt-2 text-xs text-[#64748B]">
+                      <p className="mt-2 text-xs text-[var(--text-secondary)]">
                         No milestones added yet.
                       </p>
                     ) : (
@@ -91,20 +91,20 @@ async function ClientProjectsContent() {
                         {projMilestones.map((m) => (
                           <div
                             key={m.id}
-                            className="flex items-center justify-between rounded-lg border border-slate-100 bg-[#F4F7FB] px-4 py-3 text-sm"
+                            className="flex items-center justify-between rounded-lg border border-[var(--border-color)] bg-[var(--bg-subtle)] px-4 py-3 text-sm"
                           >
                             <div className="flex items-center gap-2.5">
                               {m.status === "completed" ? (
-                                <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                                <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                               ) : (
                                 <Clock className="h-4 w-4 text-[#1677FF]" />
                               )}
                               <div>
-                                <p className="font-medium text-[#101827]">
+                                <p className="font-medium text-[var(--text-primary)]">
                                   {m.title}
                                 </p>
                                 {m.description && (
-                                  <p className="text-xs text-[#64748B]">
+                                  <p className="text-xs text-[var(--text-secondary)]">
                                     {m.description}
                                   </p>
                                 )}
@@ -119,7 +119,7 @@ async function ClientProjectsContent() {
                                 {m.status}
                               </Badge>
                               {m.due_date && (
-                                <p className="mt-1 text-[11px] text-[#64748B]">
+                                <p className="mt-1 text-[11px] text-[var(--text-secondary)]">
                                   Due {m.due_date}
                                 </p>
                               )}
@@ -143,7 +143,7 @@ export default function ClientProjectsPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center bg-[#F4F7FB] text-sm text-[#64748B]">
+        <div className="flex min-h-screen items-center justify-center bg-[var(--bg-subtle)] text-sm text-[var(--text-secondary)]">
           Loading projects...
         </div>
       }

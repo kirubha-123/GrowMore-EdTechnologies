@@ -10,23 +10,23 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <PublicShell>
-      <section className="bg-[#F4F7FB] py-16">
+      <section className="border-b border-[var(--border-color)] bg-[var(--bg-subtle)] py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <h1 className="text-3xl font-extrabold text-[#101827] sm:text-4xl">
+          <h1 className="text-3xl font-extrabold text-[var(--text-primary)] sm:text-4xl">
             Terms &amp; Conditions
           </h1>
-          <p className="mt-3 text-sm text-[#64748B]">
+          <p className="mt-3 text-sm text-[var(--text-secondary)]">
             {siteConfig.name} &middot; {siteConfig.tagline}
           </p>
         </div>
       </section>
-      <section className="bg-white py-14">
-        <div className="mx-auto max-w-4xl space-y-6 px-4 text-sm leading-relaxed text-slate-700 sm:px-6 lg:px-8">
+      <section className="bg-[var(--bg-surface)] py-14">
+        <div className="mx-auto max-w-4xl space-y-6 px-4 text-sm leading-relaxed text-[var(--text-primary)] sm:px-6 lg:px-8">
           <p>
             By accessing and using the {siteConfig.name} website and portals,
             you agree to comply with these Terms and Conditions.
           </p>
-          <h2 className="text-lg font-bold text-[#101827]">
+          <h2 className="text-lg font-bold text-[var(--text-primary)]">
             1. Services &amp; Academy Programs
           </h2>
           <p>
@@ -35,7 +35,7 @@ export default function TermsPage() {
             deliverables, timelines, and cohort schedules are governed by
             written agreements or official enrolment confirmations.
           </p>
-          <h2 className="text-lg font-bold text-[#101827]">
+          <h2 className="text-lg font-bold text-[var(--text-primary)]">
             2. Intellectual Property
           </h2>
           <p>
@@ -43,7 +43,7 @@ export default function TermsPage() {
             materials on this platform belong to {siteConfig.name} unless
             otherwise stated.
           </p>
-          <h2 className="text-lg font-bold text-[#101827]">
+          <h2 className="text-lg font-bold text-[var(--text-primary)]">
             3. Portal &amp; Account Usage
           </h2>
           <p>

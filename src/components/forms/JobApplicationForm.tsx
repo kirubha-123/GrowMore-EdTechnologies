@@ -50,12 +50,12 @@ export function JobApplicationForm({
 
   if (submitted) {
     return (
-      <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-6 text-center">
-        <CheckCircle2 className="mx-auto h-8 w-8 text-emerald-600" />
-        <h3 className="mt-3 text-lg font-bold text-[#101827]">
+      <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-6 text-center">
+        <CheckCircle2 className="mx-auto h-8 w-8 text-emerald-600 dark:text-emerald-400" />
+        <h3 className="mt-3 text-lg font-bold text-[var(--text-primary)]">
           Career Application Submitted
         </h3>
-        <p className="mt-1 text-sm text-[#64748B]">
+        <p className="mt-1 text-sm text-[var(--text-secondary)]">
           We have received your application
           {jobTitle ? (
             <>
@@ -87,30 +87,30 @@ export function JobApplicationForm({
         className="hidden"
       />
       <div>
-        <label className="block text-sm font-medium text-[#101827]">
+        <label className="block text-sm font-medium text-[var(--text-primary)]">
           Full Name <span className="text-red-500">*</span>
         </label>
         <input
           name="full_name"
           required
           minLength={2}
-          className="mt-1 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm focus:border-[#1677FF] focus:outline-none"
+          className="mt-1 h-10 w-full rounded-lg border border-[var(--border-color)] bg-[var(--bg-input)] px-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:border-[#1677FF] focus:outline-none"
         />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label className="block text-sm font-medium text-[#101827]">
+          <label className="block text-sm font-medium text-[var(--text-primary)]">
             Email <span className="text-red-500">*</span>
           </label>
           <input
             name="email"
             type="email"
             required
-            className="mt-1 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm focus:border-[#1677FF] focus:outline-none"
+            className="mt-1 h-10 w-full rounded-lg border border-[var(--border-color)] bg-[var(--bg-input)] px-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:border-[#1677FF] focus:outline-none"
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-[#101827]">
+          <label className="block text-sm font-medium text-[var(--text-primary)]">
             Phone <span className="text-red-500">*</span>
           </label>
           <input
@@ -118,14 +118,14 @@ export function JobApplicationForm({
             type="tel"
             required
             minLength={7}
-            className="mt-1 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm focus:border-[#1677FF] focus:outline-none"
+            className="mt-1 h-10 w-full rounded-lg border border-[var(--border-color)] bg-[var(--bg-input)] px-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:border-[#1677FF] focus:outline-none"
           />
         </div>
       </div>
 
       {!jobId && jobs.length > 0 && (
         <div>
-          <label className="block text-sm font-medium text-[#101827]">
+          <label className="block text-sm font-medium text-[var(--text-primary)]">
             Position <span className="text-red-500">*</span>
           </label>
           <select
@@ -133,7 +133,7 @@ export function JobApplicationForm({
             required
             value={selectedJobId}
             onChange={(e) => setSelectedJobId(e.target.value)}
-            className="mt-1 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm focus:border-[#1677FF] focus:outline-none"
+            className="mt-1 h-10 w-full rounded-lg border border-[var(--border-color)] bg-[var(--bg-input)] px-3 text-sm text-[var(--text-primary)] focus:border-[#1677FF] focus:outline-none"
           >
             <option value="">Select position...</option>
             {jobs.map((j) => (
@@ -146,52 +146,52 @@ export function JobApplicationForm({
       )}
 
       <div>
-        <label className="block text-sm font-medium text-[#101827]">
+        <label className="block text-sm font-medium text-[var(--text-primary)]">
           Experience <span className="text-red-500">*</span>
         </label>
         <input
           name="experience"
           required
           placeholder="e.g., Fresher / 1 year / 0-2 years"
-          className="mt-1 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm focus:border-[#1677FF] focus:outline-none"
+          className="mt-1 h-10 w-full rounded-lg border border-[var(--border-color)] bg-[var(--bg-input)] px-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:border-[#1677FF] focus:outline-none"
         />
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-[#101827]">
+        <label className="block text-sm font-medium text-[var(--text-primary)]">
           Portfolio / GitHub / LinkedIn
         </label>
         <input
           name="portfolio_url"
           type="url"
           placeholder="https://"
-          className="mt-1 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm focus:border-[#1677FF] focus:outline-none"
+          className="mt-1 h-10 w-full rounded-lg border border-[var(--border-color)] bg-[var(--bg-input)] px-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:border-[#1677FF] focus:outline-none"
         />
       </div>
       <div>
-        <label className="block text-sm font-medium text-[#101827]">
+        <label className="block text-sm font-medium text-[var(--text-primary)]">
           Upload Resume (PDF, DOC, DOCX &middot; Max 5MB){" "}
           <span className="text-red-500">*</span>
         </label>
-        <label className="mt-1 flex cursor-pointer items-center gap-2 rounded-lg border border-dashed border-slate-300 bg-[#F4F7FB] px-3 py-3 text-xs text-slate-600 hover:border-[#1677FF]">
+        <label className="mt-1 flex cursor-pointer items-center gap-2 rounded-lg border border-dashed border-[var(--border-color)] bg-[var(--bg-card)] px-3 py-3 text-xs text-[var(--text-secondary)] hover:border-[#1677FF]">
           <UploadCloud className="h-4 w-4 text-[#1677FF]" />
           <input
             name="resume"
             type="file"
             required
             accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-            className="w-full text-xs"
+            className="w-full text-xs text-[var(--text-primary)]"
           />
         </label>
       </div>
       <div>
-        <label className="block text-sm font-medium text-[#101827]">
+        <label className="block text-sm font-medium text-[var(--text-primary)]">
           Cover Note (Optional)
         </label>
         <textarea
           name="cover_letter"
           rows={3}
-          className="mt-1 w-full rounded-lg border border-slate-200 bg-white p-3 text-sm focus:border-[#1677FF] focus:outline-none"
+          className="mt-1 w-full rounded-lg border border-[var(--border-color)] bg-[var(--bg-input)] p-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:border-[#1677FF] focus:outline-none"
         />
       </div>
       <Button type="submit" isLoading={loading} className="w-full">

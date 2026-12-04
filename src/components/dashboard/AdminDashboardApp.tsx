@@ -38,6 +38,8 @@ import {
 } from "recharts";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { Button } from "@/components/ui/Button";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
+import { useTheme } from "@/components/theme/ThemeProvider";
 import { AdminModuleManager } from "./AdminModuleManager";
 import { ADMIN_MODULE_CONFIGS } from "./AdminModuleConfigs";
 import { createClient } from "@/lib/supabase/client";
@@ -83,6 +85,7 @@ export function AdminDashboardApp({
   initialCounts: Record<string, number>;
 }) {
   const router = useRouter();
+  const { resolvedTheme } = useTheme();
   const [activeTab, setActiveTab] = useState<ModuleKey>("overview");
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [records, setRecords] = useState<Record<string, unknown>[]>([]);
@@ -194,11 +197,11 @@ export function AdminDashboardApp({
   ];
 
   return (
-    <div className="flex min-h-screen bg-[#F4F7FB]">
+    <div className="flex min-h-screen bg-[var(--bg-subtle)]">
       {/* Sidebar */}
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-40 flex w-64 flex-col bg-[#101827] text-slate-300 transition-transform lg:static lg:translate-x-0",
+          "fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-slate-800 bg-[#101827] text-slate-300 transition-transform lg:static lg:translate-x-0",
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
         )}
       >
@@ -248,33 +251,36 @@ export function AdminDashboardApp({
       </aside>
 
       {/* Main Content */}
-      <div className="flex flex-1 flex-col min-w-0">
-        <header className="flex h-16 items-center justify-between border-b border-slate-200 bg-white px-4 sm:px-6">
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="flex h-16 items-center justify-between border-b border-[var(--border-color)] bg-[var(--bg-surface)] px-4 sm:px-6">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              className="rounded-lg border border-slate-200 p-2 lg:hidden"
+              className="rounded-lg border border-[var(--border-color)] p-2 text-[var(--text-primary)] lg:hidden"
             >
               <Menu className="h-4 w-4" />
             </button>
-            <h1 className="text-sm font-bold text-[#101827] sm:text-base">
+            <h1 className="text-sm font-bold text-[var(--text-primary)] sm:text-base">
               Admin Control Center
             </h1>
           </div>
-          <span className="text-xs font-medium text-[#64748B]">
-            {initialProfile.email}
-          </span>
+          <div className="flex items-center gap-3">
+            <span className="hidden text-xs font-medium text-[var(--text-secondary)] sm:inline">
+              {initialProfile.email}
+            </span>
+            <ThemeToggle />
+          </div>
         </header>
 
         <main className="flex-1 p-4 sm:p-8">
           {activeTab === "overview" && (
             <div className="space-y-8">
               <div>
-                <h2 className="text-xl font-bold text-[#101827]">
+                <h2 className="text-xl font-bold text-[var(--text-primary)]">
                   Platform Overview (Live Database Counts)
                 </h2>
-                <p className="text-sm text-[#64748B]">
+                <p className="text-sm text-[var(--text-secondary)]">
                   Real-time summary of records stored in PostgreSQL.
                 </p>
               </div>
@@ -282,28 +288,52 @@ export function AdminDashboardApp({
                 {Object.entries(initialCounts).map(([key, count]) => (
                   <div
                     key={key}
-                    className="rounded-xl border border-slate-200 bg-white p-5"
+                    className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] p-5"
                   >
-                    <p className="text-xs font-semibold text-[#64748B] uppercase">
+                    <p className="text-xs font-semibold text-[var(--text-secondary)] uppercase">
                       {key.replaceAll("_", " ")}
                     </p>
-                    <p className="mt-2 font-heading text-3xl font-extrabold text-[#101827]">
+                    <p className="mt-2 font-heading text-3xl font-extrabold text-[var(--text-primary)]">
                       {count}
                     </p>
                   </div>
                 ))}
               </div>
-              <div className="rounded-xl border border-slate-200 bg-white p-6">
-                <h3 className="text-base font-bold text-[#101827]">
+              <div className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6">
+                <h3 className="text-base font-bold text-[var(--text-primary)]">
                   Catalog &amp; Operations Distribution
                 </h3>
                 <div className="mt-4 h-72 w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={chartData}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-                      <XAxis dataKey="name" tick={{ fontSize: 12 }} />
-                      <YAxis allowDecimals={false} tick={{ fontSize: 12 }} />
-                      <Tooltip />
+                      <CartesianGrid
+                        strokeDasharray="3 3"
+                        stroke={resolvedTheme === "dark" ? "#24324A" : "#E2E8F0"}
+                      />
+                      <XAxis
+                        dataKey="name"
+                        tick={{
+                          fontSize: 12,
+                          fill: resolvedTheme === "dark" ? "#A6B3C5" : "#64748B",
+                        }}
+                      />
+                      <YAxis
+                        allowDecimals={false}
+                        tick={{
+                          fontSize: 12,
+                          fill: resolvedTheme === "dark" ? "#A6B3C5" : "#64748B",
+                        }}
+                      />
+                      <Tooltip
+                        contentStyle={{
+                          backgroundColor:
+                            resolvedTheme === "dark" ? "#151F30" : "#FFFFFF",
+                          borderColor:
+                            resolvedTheme === "dark" ? "#24324A" : "#E2E8F0",
+                          color: resolvedTheme === "dark" ? "#F8FAFC" : "#101827",
+                          borderRadius: "0.75rem",
+                        }}
+                      />
                       <Bar dataKey="count" fill="#1677FF" radius={[6, 6, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
@@ -314,7 +344,7 @@ export function AdminDashboardApp({
 
           {activeTab in ADMIN_MODULE_CONFIGS &&
             (loadingTable ? (
-              <div className="rounded-xl border border-slate-200 bg-white p-12 text-center text-sm text-[#64748B]">
+              <div className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] p-12 text-center text-sm text-[var(--text-secondary)]">
                 Loading records...
               </div>
             ) : (
@@ -328,15 +358,15 @@ export function AdminDashboardApp({
           {activeTab === "media" && (
             <div className="space-y-6">
               <div>
-                <h2 className="text-xl font-bold text-[#101827]">
+                <h2 className="text-xl font-bold text-[var(--text-primary)]">
                   Media Management
                 </h2>
-                <p className="text-sm text-[#64748B]">
+                <p className="text-sm text-[var(--text-secondary)]">
                   Upload and manage public images in the{" "}
                   <code>public-assets</code> bucket.
                 </p>
               </div>
-              <div className="rounded-xl border border-slate-200 bg-white p-6">
+              <div className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6 text-sm text-[var(--text-primary)]">
                 <input
                   type="file"
                   accept="image/*"
@@ -363,9 +393,9 @@ export function AdminDashboardApp({
                 {mediaFiles.map((file) => (
                   <div
                     key={file.name}
-                    className="rounded-xl border border-slate-200 bg-white p-3 space-y-2"
+                    className="space-y-2 rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] p-3"
                   >
-                    <p className="truncate text-xs font-semibold text-[#101827]">
+                    <p className="truncate text-xs font-semibold text-[var(--text-primary)]">
                       {file.name}
                     </p>
                     <div className="flex items-center justify-between gap-2">
@@ -402,14 +432,14 @@ export function AdminDashboardApp({
             activeTab === "website_settings") && (
             <form
               onSubmit={handleSaveSiteSettings}
-              className="max-w-3xl space-y-4 rounded-xl border border-slate-200 bg-white p-6"
+              className="max-w-3xl space-y-4 rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6"
             >
-              <h2 className="text-xl font-bold text-[#101827]">
+              <h2 className="text-xl font-bold text-[var(--text-primary)]">
                 {activeTab === "website_content"
                   ? "Website Content Management"
                   : "Website Settings"}
               </h2>
-              <p className="text-sm text-[#64748B]">
+              <p className="text-sm text-[var(--text-secondary)]">
                 Edit company profile, mission, vision, contact details, and
                 editable metadata stored in <code>site_settings</code>.
               </p>
@@ -417,7 +447,7 @@ export function AdminDashboardApp({
                 rows={16}
                 value={siteSettingsJson}
                 onChange={(e) => setSiteSettingsJson(e.target.value)}
-                className="w-full rounded-lg border border-slate-200 p-3 font-mono text-xs focus:border-[#1677FF] focus:outline-none"
+                className="w-full rounded-lg border border-[var(--border-color)] bg-[var(--bg-input)] p-3 font-mono text-xs text-[var(--text-primary)] focus:border-[#1677FF] focus:outline-none"
               />
               <Button type="submit">Save Configuration</Button>
             </form>
@@ -426,39 +456,39 @@ export function AdminDashboardApp({
           {activeTab === "admin_profile" && (
             <form
               onSubmit={handleSaveAdminProfile}
-              className="max-w-lg space-y-4 rounded-xl border border-slate-200 bg-white p-6"
+              className="max-w-lg space-y-4 rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6"
             >
-              <h2 className="text-xl font-bold text-[#101827]">
+              <h2 className="text-xl font-bold text-[var(--text-primary)]">
                 Admin Profile
               </h2>
               <div>
-                <label className="block text-xs font-semibold uppercase">
+                <label className="block text-xs font-semibold text-[var(--text-secondary)] uppercase">
                   Email
                 </label>
                 <input
                   disabled
                   value={initialProfile.email}
-                  className="mt-1 h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm text-slate-500"
+                  className="mt-1 h-10 w-full rounded-lg border border-[var(--border-color)] bg-[var(--bg-subtle)] px-3 text-sm text-[var(--text-secondary)]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold uppercase">
+                <label className="block text-xs font-semibold text-[var(--text-secondary)] uppercase">
                   Full Name
                 </label>
                 <input
                   value={profileName}
                   onChange={(e) => setProfileName(e.target.value)}
-                  className="mt-1 h-10 w-full rounded-lg border border-slate-200 px-3 text-sm"
+                  className="mt-1 h-10 w-full rounded-lg border border-[var(--border-color)] bg-[var(--bg-input)] px-3 text-sm text-[var(--text-primary)] focus:border-[#1677FF] focus:outline-none"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold uppercase">
+                <label className="block text-xs font-semibold text-[var(--text-secondary)] uppercase">
                   Phone
                 </label>
                 <input
                   value={profilePhone}
                   onChange={(e) => setProfilePhone(e.target.value)}
-                  className="mt-1 h-10 w-full rounded-lg border border-slate-200 px-3 text-sm"
+                  className="mt-1 h-10 w-full rounded-lg border border-[var(--border-color)] bg-[var(--bg-input)] px-3 text-sm text-[var(--text-primary)] focus:border-[#1677FF] focus:outline-none"
                 />
               </div>
               <Button type="submit">Update Profile</Button>

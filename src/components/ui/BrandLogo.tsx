@@ -25,7 +25,7 @@ export function BrandLogo({
         className={cn("inline-flex items-center group", className)}
         aria-label="GROWMORE EDTECHNOLOGIES Home"
       >
-        <div className="overflow-hidden rounded-xl bg-white p-1.5 shadow-sm ring-1 ring-slate-200">
+        <div className="overflow-hidden rounded-xl bg-white p-1.5 shadow-sm ring-1 ring-slate-200 dark:ring-white/15">
           <Image
             src="/images/growmore-logo.webp"
             alt="GROWMORE EDTECHNOLOGIES - GROW WITH GROWMORE"
@@ -45,7 +45,7 @@ export function BrandLogo({
       className={cn("inline-flex items-center gap-3 group", className)}
       aria-label="GROWMORE EDTECHNOLOGIES Home"
     >
-      <div className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white p-0.5 ring-1 ring-slate-200/80 transition-transform duration-200 group-hover:scale-[1.03]">
+      <div className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white p-0.5 ring-1 ring-slate-200/80 transition-transform duration-200 group-hover:scale-[1.03] dark:ring-white/20">
         <Image
           src="/images/growmore-mark.webp"
           alt="GROWMORE EDTECHNOLOGIES GM Logo"
@@ -59,7 +59,7 @@ export function BrandLogo({
         <span
           className={cn(
             "font-heading text-sm font-extrabold tracking-wider sm:text-base",
-            dark ? "text-white" : "text-[#101827]"
+            dark ? "text-white" : "text-[var(--text-primary)]"
           )}
         >
           GROWMORE{" "}
@@ -69,7 +69,7 @@ export function BrandLogo({
           <span
             className={cn(
               "text-[10px] font-semibold tracking-widest uppercase",
-              dark ? "text-slate-400" : "text-[#64748B]"
+              dark ? "text-slate-400" : "text-[var(--text-secondary)]"
             )}
           >
             GROW WITH GROWMORE

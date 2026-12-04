@@ -19,9 +19,10 @@ INSERT INTO public.site_settings (key, value) VALUES
       "why_choose_us": "Premium delivery, mentor-led learning, Supabase-ready platforms, transparent communication, and measurable business outcomes.",
       "contact_heading": "Let''s build your software, training roadmap, or internship journey.",
       "contact_intro": "Tell us about your business product, student career goal, internship interest, or digital transformation requirement. Messages are securely stored in Supabase.",
-      "address": "Hustle tech park, HSR Layout, Bangaluru",
+      "address": "L-194, Venkatapura, Santhosapuram, Sector 6, HSR Layout, Bengaluru, Karnataka 560102",
       "phone": "7975391823",
-      "email": "admin.growmoretechnologies@gmail.com",
+      "email": "hr.growmoreedtechnologies@gmail.com",
+      "google_maps_url": "https://maps.app.goo.gl/nQostTJ6knX8ZnMS6?g_st=iw",
       "stats": [
         {"label": "Students Trained", "value": "500+"},
         {"label": "Projects Completed", "value": "100+"},

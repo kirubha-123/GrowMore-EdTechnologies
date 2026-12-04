@@ -264,8 +264,8 @@ export function AdminModuleManager({
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h2 className="text-xl font-bold text-[#101827]">{config.title}</h2>
-          <p className="text-sm text-[#64748B]">{config.subtitle}</p>
+          <h2 className="text-xl font-bold text-[var(--text-primary)]">{config.title}</h2>
+          <p className="text-sm text-[var(--text-secondary)]">{config.subtitle}</p>
         </div>
         {config.allowCreate !== false && (
           <Button onClick={openCreate}>
@@ -278,7 +278,7 @@ export function AdminModuleManager({
       {/* Search & Filter */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <div className="relative flex-1">
-          <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[var(--text-secondary)]" />
           <input
             type="search"
             value={search}
@@ -287,7 +287,7 @@ export function AdminModuleManager({
               setPage(1);
             }}
             placeholder={`Search ${config.title.toLowerCase()}...`}
-            className="h-10 w-full rounded-lg border border-slate-200 bg-white pr-4 pl-9 text-sm focus:border-[#1677FF] focus:outline-none"
+            className="h-10 w-full rounded-lg border border-[var(--border-color)] bg-[var(--bg-input)] pr-4 pl-9 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:border-[#1677FF] focus:outline-none"
           />
         </div>
         {config.statusField && config.statusOptions && (
@@ -297,7 +297,7 @@ export function AdminModuleManager({
               setStatusFilter(e.target.value);
               setPage(1);
             }}
-            className="h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm focus:border-[#1677FF] focus:outline-none"
+            className="h-10 rounded-lg border border-[var(--border-color)] bg-[var(--bg-input)] px-3 text-sm text-[var(--text-primary)] focus:border-[#1677FF] focus:outline-none"
           >
             <option value="ALL">All Statuses</option>
             {config.statusOptions.map((opt) => (
@@ -310,9 +310,9 @@ export function AdminModuleManager({
       </div>
 
       {/* Table */}
-      <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+      <div className="overflow-x-auto rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)]">
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-slate-200 bg-[#F4F7FB] text-xs font-semibold text-slate-600 uppercase">
+          <thead className="border-b border-[var(--border-color)] bg-[var(--bg-subtle)] text-xs font-semibold text-[var(--text-secondary)] uppercase">
             <tr>
               {config.columns.map((col) => (
                 <th key={col.key} className="px-4 py-3">
@@ -322,19 +322,19 @@ export function AdminModuleManager({
               <th className="px-4 py-3 text-right">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100">
+          <tbody className="divide-y divide-[var(--border-color)]">
             {paginated.length === 0 ? (
               <tr>
                 <td
                   colSpan={config.columns.length + 1}
-                  className="px-4 py-10 text-center text-sm text-[#64748B]"
+                  className="px-4 py-10 text-center text-sm text-[var(--text-secondary)]"
                 >
                   No records found.
                 </td>
               </tr>
             ) : (
               paginated.map((row) => (
-                <tr key={String(row.id)} className="hover:bg-slate-50/70">
+                <tr key={String(row.id)} className="hover:bg-[var(--bg-subtle)]/70">
                   {config.columns.map((col) => {
                     const val = row[col.key];
                     if (col.key === "is_published") {
@@ -369,7 +369,7 @@ export function AdminModuleManager({
                     return (
                       <td
                         key={col.key}
-                        className="max-w-xs truncate px-4 py-3 font-medium text-[#101827]"
+                        className="max-w-xs truncate px-4 py-3 font-medium text-[var(--text-primary)]"
                       >
                         {String(val ?? "-")}
                       </td>
@@ -387,7 +387,7 @@ export function AdminModuleManager({
                             )
                           }
                           title="Download Resume"
-                          className="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-100 cursor-pointer"
+                          className="rounded-lg border border-[var(--border-color)] p-1.5 text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] cursor-pointer"
                         >
                           <Download className="h-4 w-4" />
                         </button>
@@ -402,7 +402,7 @@ export function AdminModuleManager({
                             )
                           }
                           title="Download Document"
-                          className="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-100 cursor-pointer"
+                          className="rounded-lg border border-[var(--border-color)] p-1.5 text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] cursor-pointer"
                         >
                           <Download className="h-4 w-4" />
                         </button>
@@ -412,7 +412,7 @@ export function AdminModuleManager({
                           type="button"
                           onClick={() => openEdit(row)}
                           title="Edit"
-                          className="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-100 cursor-pointer"
+                          className="rounded-lg border border-[var(--border-color)] p-1.5 text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] cursor-pointer"
                         >
                           <Pencil className="h-4 w-4" />
                         </button>
@@ -422,7 +422,7 @@ export function AdminModuleManager({
                           type="button"
                           onClick={() => setDeleteTargetId(String(row.id))}
                           title="Delete"
-                          className="rounded-lg border border-red-200 p-1.5 text-red-600 hover:bg-red-50 cursor-pointer"
+                          className="rounded-lg border border-red-500/30 p-1.5 text-red-500 hover:bg-red-500/10 cursor-pointer"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
@@ -438,7 +438,7 @@ export function AdminModuleManager({
 
       {/* Pagination */}
       {totalPages > 1 && (
-        <div className="flex items-center justify-between text-xs text-[#64748B]">
+        <div className="flex items-center justify-between text-xs text-[var(--text-secondary)]">
           <span>
             Page {page} of {totalPages} ({filtered.length} records)
           </span>
@@ -465,10 +465,10 @@ export function AdminModuleManager({
 
       {/* Create / Edit Modal */}
       {(isCreating || editingItem) && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4">
-          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-6 shadow-xl">
-            <div className="flex items-center justify-between border-b border-slate-200 pb-4">
-              <h3 className="text-lg font-bold text-[#101827]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs">
+          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6 shadow-xl">
+            <div className="flex items-center justify-between border-b border-[var(--border-color)] pb-4">
+              <h3 className="text-lg font-bold text-[var(--text-primary)]">
                 {isCreating ? `Create ${config.title}` : `Edit ${config.title}`}
               </h3>
               <button
@@ -477,7 +477,7 @@ export function AdminModuleManager({
                   setIsCreating(false);
                   setEditingItem(null);
                 }}
-                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 cursor-pointer"
+                className="rounded-lg p-1 text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -486,7 +486,7 @@ export function AdminModuleManager({
             <form onSubmit={handleSave} className="mt-5 space-y-4">
               {config.fields.map((field) => (
                 <div key={field.name}>
-                  <label className="block text-xs font-semibold text-[#101827] uppercase">
+                  <label className="block text-xs font-semibold text-[var(--text-primary)] uppercase">
                     {field.label}
                   </label>
 
@@ -501,7 +501,7 @@ export function AdminModuleManager({
                           [field.name]: e.target.value,
                         }))
                       }
-                      className="mt-1 w-full rounded-lg border border-slate-200 p-2.5 text-sm focus:border-[#1677FF] focus:outline-none"
+                      className="mt-1 w-full rounded-lg border border-[var(--border-color)] bg-[var(--bg-input)] p-2.5 text-sm text-[var(--text-primary)] focus:border-[#1677FF] focus:outline-none"
                     />
                   ) : field.type === "select" ? (
                     <select
@@ -513,7 +513,7 @@ export function AdminModuleManager({
                           [field.name]: e.target.value,
                         }))
                       }
-                      className="mt-1 h-10 w-full rounded-lg border border-slate-200 px-3 text-sm focus:border-[#1677FF] focus:outline-none"
+                      className="mt-1 h-10 w-full rounded-lg border border-[var(--border-color)] bg-[var(--bg-input)] px-3 text-sm text-[var(--text-primary)] focus:border-[#1677FF] focus:outline-none"
                     >
                       {field.options?.map((opt) => (
                         <option key={opt} value={opt}>
@@ -522,7 +522,7 @@ export function AdminModuleManager({
                       ))}
                     </select>
                   ) : field.type === "boolean" ? (
-                    <label className="mt-2 inline-flex items-center gap-2 text-sm text-slate-700">
+                    <label className="mt-2 inline-flex items-center gap-2 text-sm text-[var(--text-primary)]">
                       <input
                         type="checkbox"
                         checked={Boolean(formValues[field.name])}
@@ -548,7 +548,7 @@ export function AdminModuleManager({
                           }))
                         }
                         placeholder="Paste URL/path or upload below"
-                        className="h-10 w-full rounded-lg border border-slate-200 px-3 text-sm"
+                        className="h-10 w-full rounded-lg border border-[var(--border-color)] bg-[var(--bg-input)] px-3 text-sm text-[var(--text-primary)]"
                       />
                       <input
                         type="file"
@@ -565,7 +565,7 @@ export function AdminModuleManager({
                             );
                           }
                         }}
-                        className="text-xs"
+                        className="text-xs text-[var(--text-secondary)]"
                       />
                     </div>
                   ) : (
@@ -586,13 +586,13 @@ export function AdminModuleManager({
                           [field.name]: e.target.value,
                         }))
                       }
-                      className="mt-1 h-10 w-full rounded-lg border border-slate-200 px-3 text-sm focus:border-[#1677FF] focus:outline-none"
+                      className="mt-1 h-10 w-full rounded-lg border border-[var(--border-color)] bg-[var(--bg-input)] px-3 text-sm text-[var(--text-primary)] focus:border-[#1677FF] focus:outline-none"
                     />
                   )}
                 </div>
               ))}
 
-              <div className="flex justify-end gap-3 border-t border-slate-200 pt-4">
+              <div className="flex justify-end gap-3 border-t border-[var(--border-color)] pt-4">
                 <Button
                   type="button"
                   variant="outline"
@@ -614,12 +614,12 @@ export function AdminModuleManager({
 
       {/* Delete Confirmation Dialog */}
       {deleteTargetId && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4">
-          <div className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl">
-            <h3 className="text-lg font-bold text-[#101827]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs">
+          <div className="w-full max-w-sm rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6 shadow-xl">
+            <h3 className="text-lg font-bold text-[var(--text-primary)]">
               Confirm Deletion
             </h3>
-            <p className="mt-2 text-sm text-[#64748B]">
+            <p className="mt-2 text-sm text-[var(--text-secondary)]">
               Are you sure you want to permanently delete this record? This
               action cannot be undone.
             </p>

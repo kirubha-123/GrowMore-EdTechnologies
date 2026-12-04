@@ -45,7 +45,7 @@ export default function AdminDashboardPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center bg-[#F4F7FB] text-sm text-[#64748B]">
+        <div className="flex min-h-screen items-center justify-center bg-[var(--bg-subtle)] text-sm text-[var(--text-secondary)]">
           Verifying administrator session...
         </div>
       }

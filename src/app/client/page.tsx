@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { ShieldCheck, ArrowLeft } from "lucide-react";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { Button } from "@/components/ui/Button";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 
@@ -49,14 +50,17 @@ export default function ClientLoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-[#F4F7FB] px-4 py-12">
+    <div className="relative flex min-h-screen flex-col items-center justify-center bg-[var(--bg-subtle)] px-4 py-12">
+      <div className="fixed top-4 right-4 z-20">
+        <ThemeToggle />
+      </div>
       <div className="w-full max-w-md space-y-6">
         <div className="text-center">
           <BrandLogo variant="full" className="justify-center" />
-          <h1 className="mt-5 text-2xl font-bold text-[#101827]">
+          <h1 className="mt-5 text-2xl font-bold text-[var(--text-primary)]">
             Client Portal Sign In
           </h1>
-          <p className="mt-1.5 text-sm text-[#64748B]">
+          <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
             Access your projects, milestones, shared documents, and enquiry
             history.
           </p>
@@ -64,10 +68,10 @@ export default function ClientLoginPage() {
 
         <form
           onSubmit={handleSubmit}
-          className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
+          className="space-y-4 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6 shadow-sm sm:p-8"
         >
           <div>
-            <label className="block text-sm font-medium text-[#101827]">
+            <label className="block text-sm font-medium text-[var(--text-primary)]">
               Email Address
             </label>
             <input
@@ -76,12 +80,12 @@ export default function ClientLoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="client@company.com"
-              className="mt-1.5 h-11 w-full rounded-lg border border-slate-200 px-3.5 text-sm focus:border-[#1677FF] focus:outline-none"
+              className="mt-1.5 h-11 w-full rounded-lg border border-[var(--border-color)] bg-[var(--bg-input)] px-3.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:border-[#1677FF] focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-[#101827]">
+            <label className="block text-sm font-medium text-[var(--text-primary)]">
               Password
             </label>
             <input
@@ -90,7 +94,7 @@ export default function ClientLoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="mt-1.5 h-11 w-full rounded-lg border border-slate-200 px-3.5 text-sm focus:border-[#1677FF] focus:outline-none"
+              className="mt-1.5 h-11 w-full rounded-lg border border-[var(--border-color)] bg-[var(--bg-input)] px-3.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:border-[#1677FF] focus:outline-none"
             />
           </div>
 
@@ -100,7 +104,7 @@ export default function ClientLoginPage() {
           </Button>
         </form>
 
-        <div className="text-center text-xs text-[#64748B]">
+        <div className="text-center text-xs text-[var(--text-secondary)]">
           Need portal access?{" "}
           <Link href="/contact" className="font-semibold text-[#1677FF] underline">
             Contact our team
@@ -110,7 +114,7 @@ export default function ClientLoginPage() {
         <div className="text-center">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#64748B] hover:text-[#101827]"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
           >
             <ArrowLeft className="h-4 w-4" /> Return to Website
           </Link>

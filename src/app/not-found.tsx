@@ -5,15 +5,15 @@ import { PublicShell } from "@/components/layout/PublicShell";
 export default function NotFound() {
   return (
     <PublicShell>
-      <section className="flex flex-1 items-center justify-center bg-[#F4F7FB] px-4 py-24">
+      <section className="flex flex-1 items-center justify-center bg-[var(--bg-subtle)] px-4 py-24">
         <div className="max-w-md text-center">
           <p className="font-heading text-6xl font-extrabold text-[#1677FF]">
             404
           </p>
-          <h1 className="mt-4 text-2xl font-bold text-[#101827]">
+          <h1 className="mt-4 text-2xl font-bold text-[var(--text-primary)]">
             Page Not Found
           </h1>
-          <p className="mt-3 text-sm leading-relaxed text-[#64748B]">
+          <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
             The page you are looking for may have been moved or does not exist.
             Return to the homepage or explore our services and academy.
           </p>
@@ -27,7 +27,7 @@ export default function NotFound() {
             </Link>
             <Link
               href="/contact"
-              className="inline-flex h-11 items-center rounded-lg border border-slate-200 bg-white px-5 text-sm font-semibold text-[#101827] hover:bg-slate-50"
+              className="inline-flex h-11 items-center rounded-lg border border-[var(--border-color)] bg-[var(--bg-card)] px-5 text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
             >
               Contact Us
             </Link>

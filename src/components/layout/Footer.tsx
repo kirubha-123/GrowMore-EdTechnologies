@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { ExternalLink, Mail, MapPin, Phone } from "lucide-react";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { FooterYear } from "./FooterYear";
 import { siteConfig } from "@/config/site";
@@ -18,10 +18,28 @@ export function Footer() {
               innovate, and grow.
             </p>
             <div className="space-y-2.5 pt-1 text-xs text-slate-300">
-              <p className="flex items-start gap-2.5">
+              <div className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#32C5D2]" />
-                <span>{siteConfig.contact.address}</span>
-              </p>
+                <div className="space-y-1">
+                  <a
+                    href={siteConfig.contact.googleMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block leading-relaxed transition-colors hover:text-[#32C5D2]"
+                  >
+                    {siteConfig.contact.address}
+                  </a>
+                  <a
+                    href={siteConfig.contact.googleMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-semibold text-[#32C5D2] hover:underline"
+                  >
+                    View on Google Maps
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                </div>
+              </div>
               <p className="flex items-center gap-2.5">
                 <Phone className="h-4 w-4 shrink-0 text-[#32C5D2]" />
                 <a

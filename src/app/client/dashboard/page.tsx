@@ -30,10 +30,10 @@ async function ClientDashboardContent() {
     <ClientPortalShell email={email}>
       <div className="space-y-8">
         <div>
-          <h2 className="text-2xl font-bold text-[#101827]">
+          <h2 className="text-2xl font-bold text-[var(--text-primary)]">
             Welcome, {profile.full_name || email}
           </h2>
-          <p className="mt-1 text-sm text-[#64748B]">
+          <p className="mt-1 text-sm text-[var(--text-secondary)]">
             Overview of your assigned projects, latest updates, and enquiry
             history.
           </p>
@@ -42,7 +42,7 @@ async function ClientDashboardContent() {
         {/* Projects Summary */}
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-lg font-bold text-[#101827]">
+            <h3 className="text-lg font-bold text-[var(--text-primary)]">
               Assigned Projects
             </h3>
             <Link
@@ -53,7 +53,7 @@ async function ClientDashboardContent() {
             </Link>
           </div>
           {projectList.length === 0 ? (
-            <div className="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-[#64748B]">
+            <div className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] p-8 text-center text-sm text-[var(--text-secondary)]">
               No projects assigned to your account yet.
             </div>
           ) : (
@@ -61,18 +61,18 @@ async function ClientDashboardContent() {
               {projectList.map((proj) => (
                 <div
                   key={proj.id}
-                  className="rounded-xl border border-slate-200 bg-white p-5 space-y-3"
+                  className="space-y-3 rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] p-5"
                 >
                   <div className="flex items-center justify-between">
-                    <h4 className="font-bold text-[#101827]">{proj.title}</h4>
+                    <h4 className="font-bold text-[var(--text-primary)]">{proj.title}</h4>
                     <Badge variant="blue">{proj.status}</Badge>
                   </div>
                   <div className="space-y-1">
-                    <div className="flex justify-between text-xs text-[#64748B]">
+                    <div className="flex justify-between text-xs text-[var(--text-secondary)]">
                       <span>Progress</span>
                       <span>{proj.progress}%</span>
                     </div>
-                    <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                    <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--bg-subtle)]">
                       <div
                         className="h-full bg-[#1677FF]"
                         style={{ width: `${proj.progress}%` }}
@@ -80,7 +80,7 @@ async function ClientDashboardContent() {
                     </div>
                   </div>
                   {proj.latest_update && (
-                    <p className="rounded-lg bg-[#F4F7FB] p-3 text-xs text-slate-700">
+                    <p className="rounded-lg bg-[var(--bg-subtle)] p-3 text-xs text-[var(--text-primary)]">
                       <strong>Latest Update:</strong> {proj.latest_update}
                     </p>
                   )}
@@ -92,31 +92,31 @@ async function ClientDashboardContent() {
 
         {/* Enquiry History */}
         <div className="space-y-4">
-          <h3 className="text-lg font-bold text-[#101827]">Enquiry History</h3>
+          <h3 className="text-lg font-bold text-[var(--text-primary)]">Enquiry History</h3>
           {enquiryList.length === 0 ? (
-            <div className="rounded-xl border border-slate-200 bg-white p-6 text-sm text-[#64748B]">
+            <div className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6 text-sm text-[var(--text-secondary)]">
               No enquiries linked to {email}.
             </div>
           ) : (
-            <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+            <div className="overflow-x-auto rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)]">
               <table className="w-full text-left text-sm">
-                <thead className="border-b border-slate-200 bg-[#F4F7FB] text-xs font-semibold text-slate-600 uppercase">
+                <thead className="border-b border-[var(--border-color)] bg-[var(--bg-subtle)] text-xs font-semibold text-[var(--text-secondary)] uppercase">
                   <tr>
                     <th className="px-4 py-3">Service</th>
                     <th className="px-4 py-3">Status</th>
                     <th className="px-4 py-3">Submitted</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-[var(--border-color)]">
                   {enquiryList.map((enq) => (
                     <tr key={enq.id}>
-                      <td className="px-4 py-3 font-medium text-[#101827]">
+                      <td className="px-4 py-3 font-medium text-[var(--text-primary)]">
                         {enq.required_service}
                       </td>
                       <td className="px-4 py-3">
                         <Badge variant="cyan">{enq.status}</Badge>
                       </td>
-                      <td className="px-4 py-3 text-xs text-[#64748B]">
+                      <td className="px-4 py-3 text-xs text-[var(--text-secondary)]">
                         {new Date(enq.created_at).toLocaleDateString()}
                       </td>
                     </tr>
@@ -135,7 +135,7 @@ export default function ClientDashboardPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center bg-[#F4F7FB] text-sm text-[#64748B]">
+        <div className="flex min-h-screen items-center justify-center bg-[var(--bg-subtle)] text-sm text-[var(--text-secondary)]">
           Loading client dashboard...
         </div>
       }

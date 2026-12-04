@@ -27,7 +27,7 @@ export default async function AcademyPage() {
 
   return (
     <PublicShell>
-      <section className="border-b border-slate-200 bg-[#101827] py-16 text-white sm:py-24">
+      <section className="border-b border-slate-800 bg-[#101827] py-16 text-white sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Badge variant="cyan" className="mb-4">
             GROWMORE ACADEMY
@@ -57,7 +57,7 @@ export default async function AcademyPage() {
         </div>
       </section>
 
-      <section className="bg-white py-20">
+      <section className="bg-[var(--bg-surface)] py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="What We Offer"
@@ -69,15 +69,15 @@ export default async function AcademyPage() {
               return (
                 <div
                   key={item.title}
-                  className="rounded-xl border border-slate-200 bg-[#F4F7FB]/60 p-6"
+                  className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-subtle)] p-6"
                 >
-                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#1677FF]/10 text-[#1677FF]">
+                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#1677FF]/10 text-[#1677FF] dark:bg-[#1677FF]/20 dark:text-[#60A5FA]">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <h2 className="mt-4 text-base font-bold text-[#101827]">
+                  <h2 className="mt-4 text-base font-bold text-[var(--text-primary)]">
                     {item.title}
                   </h2>
-                  <p className="mt-2 text-sm text-[#64748B]">{item.desc}</p>
+                  <p className="mt-2 text-sm text-[var(--text-secondary)]">{item.desc}</p>
                 </div>
               );
             })}
@@ -85,7 +85,7 @@ export default async function AcademyPage() {
         </div>
       </section>
 
-      <section className="border-t border-slate-200 bg-[#F4F7FB] py-20">
+      <section className="border-t border-[var(--border-color)] bg-[var(--bg-subtle)] py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <SectionHeading
@@ -104,25 +104,25 @@ export default async function AcademyPage() {
               <Link
                 key={course.id}
                 href={`/academy/courses/${course.slug}`}
-                className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 transition-all hover:border-[#1677FF]/40 hover:shadow-md"
+                className="group flex flex-col justify-between rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6 transition-all hover:border-[#1677FF]/40 hover:shadow-md"
               >
                 <div>
-                  <div className="flex items-center justify-between text-xs font-medium text-[#64748B]">
+                  <div className="flex items-center justify-between text-xs font-medium text-[var(--text-secondary)]">
                     <span>{course.duration}</span>
                     <span>{course.mode}</span>
                   </div>
-                  <h3 className="mt-3 text-lg font-bold text-[#101827] group-hover:text-[#1677FF]">
+                  <h3 className="mt-3 text-lg font-bold text-[var(--text-primary)] group-hover:text-[#1677FF]">
                     {course.title}
                   </h3>
-                  <p className="mt-2 text-sm text-[#64748B]">
+                  <p className="mt-2 text-sm text-[var(--text-secondary)]">
                     {course.description}
                   </p>
                 </div>
-                <div className="mt-5 flex flex-wrap gap-1.5 border-t border-slate-100 pt-4">
+                <div className="mt-5 flex flex-wrap gap-1.5 border-t border-[var(--border-color)] pt-4">
                   {course.technologies.slice(0, 4).map((t) => (
                     <span
                       key={t}
-                      className="rounded bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
+                      className="rounded bg-[var(--bg-subtle)] px-2 py-0.5 text-xs font-medium text-[var(--text-secondary)]"
                     >
                       {t}
                     </span>
@@ -134,20 +134,20 @@ export default async function AcademyPage() {
         </div>
       </section>
 
-      <section className="bg-white py-20">
+      <section className="bg-[var(--bg-surface)] py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-2xl border border-slate-200 bg-[#F4F7FB] p-8 sm:p-10">
+          <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-subtle)] p-8 sm:p-10">
             <div className="grid items-center gap-8 lg:grid-cols-12">
               <div className="lg:col-span-7">
                 <Badge variant="cyan">Internships</Badge>
-                <h2 className="mt-3 text-2xl font-bold text-[#101827] sm:text-3xl">
+                <h2 className="mt-3 text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
                   {internships.length} Technical &amp; Non-Technical Internship Tracks
                 </h2>
-                <p className="mt-3 text-sm leading-relaxed text-[#64748B]">
+                <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
                   Available in Online and Offline modes with structured task
                   milestones and mentor guidance.
                 </p>
-                <ul className="mt-4 space-y-2 text-sm text-slate-700">
+                <ul className="mt-4 space-y-2 text-sm text-[var(--text-primary)]">
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="h-4 w-4 text-[#1677FF]" />
                     Transparent eligibility and application process

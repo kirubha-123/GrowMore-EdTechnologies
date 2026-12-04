@@ -15,15 +15,15 @@ export default async function ProjectsPage() {
 
   return (
     <PublicShell>
-      <section className="border-b border-slate-200 bg-[#F4F7FB] py-16">
+      <section className="border-b border-[var(--border-color)] bg-[var(--bg-subtle)] py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Badge variant="blue" className="mb-4">
             Projects Portfolio
           </Badge>
-          <h1 className="max-w-3xl text-4xl font-extrabold tracking-tight text-[#101827] sm:text-5xl">
+          <h1 className="max-w-3xl text-4xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-5xl">
             A portfolio of real-world software systems and industry projects.
           </h1>
-          <p className="mt-4 max-w-3xl text-lg text-[#64748B]">
+          <p className="mt-4 max-w-3xl text-lg text-[var(--text-secondary)]">
             We craft AI, healthcare, education, ERP, CRM, inventory, finance,
             mobile app, and web app solutions with premium UX and practical
             business logic.
@@ -31,7 +31,7 @@ export default async function ProjectsPage() {
         </div>
       </section>
 
-      <section className="bg-white py-16">
+      <section className="bg-[var(--bg-surface)] py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <ProjectsCatalog projects={projects} />
         </div>

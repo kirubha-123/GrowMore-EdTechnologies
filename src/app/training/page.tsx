@@ -18,7 +18,7 @@ export default async function TrainingPage() {
 
   return (
     <PublicShell>
-      <section className="border-b border-slate-200 bg-[#101827] py-16 text-white sm:py-20">
+      <section className="border-b border-slate-800 bg-[#101827] py-16 text-white sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Badge variant="cyan" className="mb-4">
             Training Programs
@@ -34,31 +34,31 @@ export default async function TrainingPage() {
         </div>
       </section>
 
-      <section className="bg-white py-20">
+      <section className="bg-[var(--bg-surface)] py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-8 lg:grid-cols-3">
             {programs.map((prog) => (
               <div
                 key={prog.id}
-                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-[#F4F7FB]/50 p-7 transition-all hover:border-[#1677FF]/40 hover:bg-white hover:shadow-md"
+                className="flex flex-col justify-between rounded-2xl border border-[var(--border-color)] bg-[var(--bg-subtle)] p-7 transition-all hover:border-[#1677FF]/40 hover:bg-[var(--bg-card)] hover:shadow-md"
               >
                 <div>
                   <div className="flex items-center justify-between">
                     <Badge variant="blue">{prog.duration}</Badge>
-                    <span className="text-xs font-semibold text-[#1677FF]">
+                    <span className="text-xs font-semibold text-[#1677FF] dark:text-[#60A5FA]">
                       {prog.fees}
                     </span>
                   </div>
-                  <h2 className="mt-4 text-xl font-bold text-[#101827]">
+                  <h2 className="mt-4 text-xl font-bold text-[var(--text-primary)]">
                     {prog.title}
                   </h2>
                   {prog.description && (
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#64748B]">
+                    <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
                       {prog.description}
                     </p>
                   )}
 
-                  <ul className="mt-6 space-y-3 border-t border-slate-200 pt-5 text-sm text-slate-700">
+                  <ul className="mt-6 space-y-3 border-t border-[var(--border-color)] pt-5 text-sm text-[var(--text-primary)]">
                     <li className="flex items-center gap-2.5">
                       <Award className="h-4 w-4 shrink-0 text-[#1677FF]" />
                       <span>
@@ -98,7 +98,7 @@ export default async function TrainingPage() {
         </div>
       </section>
 
-      <section className="border-t border-slate-200 bg-[#F4F7FB] py-20">
+      <section className="border-t border-[var(--border-color)] bg-[var(--bg-subtle)] py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Student Success Stories"
@@ -109,19 +109,19 @@ export default async function TrainingPage() {
             {DEFAULT_TESTIMONIALS.map((t) => (
               <div
                 key={t.name}
-                className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6"
+                className="flex flex-col justify-between rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6"
               >
                 <div>
                   <Quote className="h-6 w-6 text-[#1677FF]/40" />
-                  <p className="mt-3 text-sm leading-relaxed text-slate-700">
+                  <p className="mt-3 text-sm leading-relaxed text-[var(--text-primary)]">
                     &ldquo;{t.quote}&rdquo;
                   </p>
                 </div>
-                <div className="mt-5 border-t border-slate-100 pt-4">
-                  <p className="text-sm font-bold text-[#101827]">{t.name}</p>
-                  <p className="text-xs text-[#64748B]">
+                <div className="mt-5 border-t border-[var(--border-color)] pt-4">
+                  <p className="text-sm font-bold text-[var(--text-primary)]">{t.name}</p>
+                  <p className="text-xs text-[var(--text-secondary)]">
                     {t.role} &middot; {t.placement} &middot;{" "}
-                    <span className="font-semibold text-[#1677FF]">
+                    <span className="font-semibold text-[#1677FF] dark:text-[#60A5FA]">
                       {t.package}
                     </span>
                   </p>

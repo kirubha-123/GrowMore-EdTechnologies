@@ -10,24 +10,24 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <PublicShell>
-      <section className="bg-[#F4F7FB] py-16">
+      <section className="border-b border-[var(--border-color)] bg-[var(--bg-subtle)] py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <h1 className="text-3xl font-extrabold text-[#101827] sm:text-4xl">
+          <h1 className="text-3xl font-extrabold text-[var(--text-primary)] sm:text-4xl">
             Privacy Policy
           </h1>
-          <p className="mt-3 text-sm text-[#64748B]">
+          <p className="mt-3 text-sm text-[var(--text-secondary)]">
             {siteConfig.name} &middot; {siteConfig.tagline}
           </p>
         </div>
       </section>
-      <section className="bg-white py-14">
-        <div className="mx-auto max-w-4xl space-y-6 px-4 text-sm leading-relaxed text-slate-700 sm:px-6 lg:px-8">
+      <section className="bg-[var(--bg-surface)] py-14">
+        <div className="mx-auto max-w-4xl space-y-6 px-4 text-sm leading-relaxed text-[var(--text-primary)] sm:px-6 lg:px-8">
           <p>
             {siteConfig.name} respects your privacy and is committed to
             protecting personal information shared through our website,
             academy applications, recruitment forms, and client portal.
           </p>
-          <h2 className="text-lg font-bold text-[#101827]">
+          <h2 className="text-lg font-bold text-[var(--text-primary)]">
             1. Information We Collect
           </h2>
           <p>
@@ -36,7 +36,7 @@ export default function PrivacyPage() {
             address, phone number, organization, and uploaded resumes or
             project documents.
           </p>
-          <h2 className="text-lg font-bold text-[#101827]">
+          <h2 className="text-lg font-bold text-[var(--text-primary)]">
             2. How We Use Information
           </h2>
           <p>
@@ -44,7 +44,7 @@ export default function PrivacyPage() {
             evaluate internship and job applications, manage authorized client
             projects, and deliver requested academy communications.
           </p>
-          <h2 className="text-lg font-bold text-[#101827]">
+          <h2 className="text-lg font-bold text-[var(--text-primary)]">
             3. Data Security &amp; Access Control
           </h2>
           <p>
@@ -53,7 +53,7 @@ export default function PrivacyPage() {
             and private encrypted storage buckets. Candidate resumes and client
             project documents are never exposed via public URLs.
           </p>
-          <h2 className="text-lg font-bold text-[#101827]">
+          <h2 className="text-lg font-bold text-[var(--text-primary)]">
             4. Contact Regarding Privacy
           </h2>
           <p>

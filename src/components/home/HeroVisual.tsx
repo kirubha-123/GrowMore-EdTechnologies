@@ -46,7 +46,7 @@ export function HeroVisual() {
   return (
     <div
       id="ai-project-studio"
-      className="relative rounded-2xl border border-slate-200/80 bg-[#101827] p-6 text-white shadow-2xl shadow-slate-900/20 sm:p-8"
+      className="relative rounded-2xl border border-slate-200/80 bg-[#101827] p-6 text-white shadow-2xl shadow-slate-900/20 dark:border-slate-800 sm:p-8"
     >
       <div className="bg-grid-pattern-dark pointer-events-none absolute inset-0 rounded-2xl opacity-60" />
 

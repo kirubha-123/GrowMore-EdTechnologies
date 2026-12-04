@@ -11,6 +11,7 @@ import {
   LogOut,
 } from "lucide-react";
 import { BrandLogo } from "@/components/ui/BrandLogo";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { createClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils/cn";
 import type { ReactNode } from "react";
@@ -41,8 +42,8 @@ export function ClientPortalShell({
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F4F7FB] lg:flex-row">
-      <aside className="flex w-full flex-col justify-between bg-[#101827] text-slate-300 lg:w-64">
+    <div className="flex min-h-screen flex-col bg-[var(--bg-subtle)] lg:flex-row">
+      <aside className="flex w-full flex-col justify-between border-r border-slate-800 bg-[#101827] text-slate-300 lg:w-64">
         <div>
           <div className="flex h-16 items-center border-b border-white/10 px-4">
             <BrandLogo dark />
@@ -86,17 +87,20 @@ export function ClientPortalShell({
       </aside>
 
       <div className="flex-1">
-        <header className="flex h-16 items-center justify-between border-b border-slate-200 bg-white px-4 sm:px-8">
-          <h1 className="text-sm font-bold text-[#101827] sm:text-base">
+        <header className="flex h-16 items-center justify-between border-b border-[var(--border-color)] bg-[var(--bg-surface)] px-4 sm:px-8">
+          <h1 className="text-sm font-bold text-[var(--text-primary)] sm:text-base">
             Client Portal
           </h1>
-          <button
-            type="button"
-            onClick={handleLogout}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-red-600 lg:hidden"
-          >
-            <LogOut className="h-3.5 w-3.5" /> Logout
-          </button>
+          <div className="flex items-center gap-3">
+            <ThemeToggle />
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-red-500 lg:hidden"
+            >
+              <LogOut className="h-3.5 w-3.5" /> Logout
+            </button>
+          </div>
         </header>
         <main className="mx-auto max-w-6xl p-4 sm:p-8">{children}</main>
       </div>

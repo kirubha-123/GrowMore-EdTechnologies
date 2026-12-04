@@ -41,42 +41,46 @@ export function ClientProfileForm({ profile }: { profile: Profile }) {
   return (
     <form
       onSubmit={handleSave}
-      className="max-w-lg space-y-4 rounded-xl border border-slate-200 bg-white p-6"
+      className="max-w-lg space-y-4 rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6"
     >
       <div>
-        <label className="block text-xs font-semibold uppercase">Email</label>
+        <label className="block text-xs font-semibold text-[var(--text-secondary)] uppercase">
+          Email
+        </label>
         <input
           disabled
           value={profile.email}
-          className="mt-1 h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm text-slate-500"
+          className="mt-1 h-10 w-full rounded-lg border border-[var(--border-color)] bg-[var(--bg-subtle)] px-3 text-sm text-[var(--text-secondary)]"
         />
       </div>
       <div>
-        <label className="block text-xs font-semibold uppercase">
+        <label className="block text-xs font-semibold text-[var(--text-secondary)] uppercase">
           Full Name
         </label>
         <input
           value={fullName}
           onChange={(e) => setFullName(e.target.value)}
-          className="mt-1 h-10 w-full rounded-lg border border-slate-200 px-3 text-sm"
+          className="mt-1 h-10 w-full rounded-lg border border-[var(--border-color)] bg-[var(--bg-input)] px-3 text-sm text-[var(--text-primary)] focus:border-[#1677FF] focus:outline-none"
         />
       </div>
       <div>
-        <label className="block text-xs font-semibold uppercase">
+        <label className="block text-xs font-semibold text-[var(--text-secondary)] uppercase">
           Company Name
         </label>
         <input
           value={companyName}
           onChange={(e) => setCompanyName(e.target.value)}
-          className="mt-1 h-10 w-full rounded-lg border border-slate-200 px-3 text-sm"
+          className="mt-1 h-10 w-full rounded-lg border border-[var(--border-color)] bg-[var(--bg-input)] px-3 text-sm text-[var(--text-primary)] focus:border-[#1677FF] focus:outline-none"
         />
       </div>
       <div>
-        <label className="block text-xs font-semibold uppercase">Phone</label>
+        <label className="block text-xs font-semibold text-[var(--text-secondary)] uppercase">
+          Phone
+        </label>
         <input
           value={phone}
           onChange={(e) => setPhone(e.target.value)}
-          className="mt-1 h-10 w-full rounded-lg border border-slate-200 px-3 text-sm"
+          className="mt-1 h-10 w-full rounded-lg border border-[var(--border-color)] bg-[var(--bg-input)] px-3 text-sm text-[var(--text-primary)] focus:border-[#1677FF] focus:outline-none"
         />
       </div>
       <Button type="submit" isLoading={saving}>

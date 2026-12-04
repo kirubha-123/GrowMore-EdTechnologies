@@ -15,22 +15,22 @@ export default async function InsightsPage() {
 
   return (
     <PublicShell>
-      <section className="border-b border-slate-200 bg-[#F4F7FB] py-16">
+      <section className="border-b border-[var(--border-color)] bg-[var(--bg-subtle)] py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Badge variant="cyan" className="mb-4">
             Blog &amp; Insights
           </Badge>
-          <h1 className="text-4xl font-extrabold tracking-tight text-[#101827] sm:text-5xl">
+          <h1 className="text-4xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-5xl">
             Career, technology, cloud, and startup growth insights.
           </h1>
-          <p className="mt-4 max-w-2xl text-lg text-[#64748B]">
+          <p className="mt-4 max-w-2xl text-lg text-[var(--text-secondary)]">
             Articles powered by Supabase for software career roadmaps, MVP
             engineering, and developer portfolio building.
           </p>
         </div>
       </section>
 
-      <section className="bg-white py-16">
+      <section className="bg-[var(--bg-surface)] py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <BlogCatalog posts={posts} />
         </div>
