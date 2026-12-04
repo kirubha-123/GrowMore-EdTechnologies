@@ -114,25 +114,6 @@ AS $$
   );
 $$;
 
--- Security helper: anonymous-safe duplicate enquiry check (returns boolean only, never rows)
-CREATE OR REPLACE FUNCTION public.has_recent_enquiry(
-  target_email TEXT,
-  target_service TEXT
-)
-RETURNS BOOLEAN
-LANGUAGE sql
-STABLE
-SECURITY DEFINER
-SET search_path = public
-AS $$
-  SELECT EXISTS (
-    SELECT 1 FROM public.enquiries
-    WHERE lower(email) = lower(target_email)
-      AND required_service = target_service
-      AND created_at >= timezone('utc', now()) - interval '5 minutes'
-  );
-$$;
-
 DROP TRIGGER IF EXISTS enforce_profile_role_protection ON public.profiles;
 CREATE TRIGGER enforce_profile_role_protection
   BEFORE UPDATE ON public.profiles
@@ -363,6 +344,25 @@ CREATE INDEX IF NOT EXISTS idx_enquiries_email ON public.enquiries(email);
 CREATE TRIGGER set_enquiries_updated_at
   BEFORE UPDATE ON public.enquiries
   FOR EACH ROW EXECUTE FUNCTION public.handle_updated_at();
+
+-- Security helper: anonymous-safe duplicate enquiry check (returns boolean only, never rows)
+CREATE OR REPLACE FUNCTION public.has_recent_enquiry(
+  target_email TEXT,
+  target_service TEXT
+)
+RETURNS BOOLEAN
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = public
+AS $$
+  SELECT EXISTS (
+    SELECT 1 FROM public.enquiries
+    WHERE lower(email) = lower(target_email)
+      AND required_service = target_service
+      AND created_at >= timezone('utc', now()) - interval '5 minutes'
+  );
+$$;
 
 -- ============================================================
 -- 11. CLIENTS TABLE
